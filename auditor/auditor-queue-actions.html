@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Auditor action review queue — Operational Plan" />
+    <title>Action queue — Auditor — Operational Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { sidebar: "#1a1f36" },
+            fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"] },
+            boxShadow: {
+              soft: "0 8px 30px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.03)",
+              lift: "0 12px 40px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-full bg-slate-100 font-sans text-slate-900 antialiased">
+    <div class="flex min-h-screen">
+      <aside class="flex w-[72px] shrink-0 flex-col items-center bg-sidebar py-6 sm:w-20" aria-label="Auditor navigation">
+        <nav class="flex flex-1 flex-col items-center gap-3">
+          <a
+            href="auditor-dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Auditor overview"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"
+              />
+            </svg>
+          </a>
+          <a
+            href="auditor-queue-actions.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500 text-white shadow-lg shadow-orange-500/30"
+            title="Action queue"
+            aria-current="page"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664v.75h-4.5M4.5 15.75v-2.25m0 0h15m-15 0H3m9.75 0H9m9.75 0H15"
+              />
+            </svg>
+          </a>
+        </nav>
+        <div class="mt-auto flex flex-col items-center gap-3 border-t border-white/10 pt-6">
+          <a
+            href="../dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Operational plan workspace"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+              />
+            </svg>
+          </a>
+          <a
+            href="../login.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Log out"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"
+              />
+            </svg>
+          </a>
+        </div>
+      </aside>
+
+      <div
+        class="min-w-0 flex-1 overflow-x-hidden bg-gradient-to-b from-slate-100 via-gray-50 to-orange-50/20 p-4 sm:p-6 lg:p-8"
+      >
+        <header class="mb-4 sm:mb-6">
+          <nav
+            aria-label="Breadcrumb"
+            class="inline-flex flex-wrap items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur-sm sm:text-sm"
+          >
+            <a href="auditor-dashboard.html" class="text-orange-600 transition hover:text-orange-700">Auditor</a>
+            <span class="text-slate-300" aria-hidden="true">/</span>
+            <span class="text-slate-800">Action queue</span>
+          </nav>
+          <p class="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-orange-900/60">Add action</p>
+          <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Action queue</h1>
+          <p class="mt-2 max-w-2xl text-sm text-slate-600">
+            Submissions created when contributors save the Add action form. Only action-type requests appear here.
+          </p>
+        </header>
+
+        <nav
+          aria-label="Queue type"
+          class="mb-6 flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4"
+        >
+          <a
+            href="auditor-queue-actions.html"
+            class="rounded-full bg-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-sm"
+            aria-current="page"
+            >Action queue</a
+          >
+          <a
+            href="auditor-queue-objectives.html"
+            class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+            >Objective queue</a
+          >
+        </nav>
+
+        <section class="overflow-hidden rounded-3xl bg-white shadow-lift ring-1 ring-slate-200/60">
+          <div
+            class="flex flex-col gap-4 border-b border-slate-100 bg-gradient-to-r from-slate-50/95 via-white to-orange-50/30 px-4 py-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6 lg:px-8"
+          >
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Action requests</h2>
+              <p class="mt-0.5 text-sm text-slate-500">Source: Add action · filter chips are static until backend is wired</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="rounded-full bg-orange-600 px-4 py-2 text-xs font-semibold text-white shadow-sm">
+                Pending
+              </button>
+              <button
+                type="button"
+                class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+              >
+                Accepted
+              </button>
+              <button
+                type="button"
+                class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+              >
+                Changes requested
+              </button>
+              <button
+                type="button"
+                class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+              >
+                Edited
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="min-w-[640px] w-full border-collapse text-left text-sm">
+              <thead>
+                <tr class="border-b border-slate-100 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wide text-slate-500">
+                  <th class="whitespace-nowrap px-4 py-3 sm:px-6 lg:pl-8">Request</th>
+                  <th class="whitespace-nowrap px-4 py-3">Submitted by</th>
+                  <th class="whitespace-nowrap px-4 py-3">Status</th>
+                  <th class="whitespace-nowrap px-4 py-3 text-right lg:pr-8">Review</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr class="transition hover:bg-slate-50/80">
+                  <td class="px-4 py-4 sm:px-6 lg:pl-8">
+                    <p class="font-mono text-xs font-semibold text-slate-500">REQ-2026-0142</p>
+                    <p class="mt-0.5 font-semibold text-slate-900">Faculty KPI mapping and sign-off</p>
+                  </td>
+                  <td class="px-4 py-4 text-slate-600">Ahmed Khalil</td>
+                  <td class="px-4 py-4">
+                    <span class="text-xs font-semibold text-amber-700">Pending</span>
+                  </td>
+                  <td class="px-4 py-4 text-right lg:pr-8">
+                    <a
+                      href="auditor-review-action.html"
+                      class="inline-flex rounded-full bg-orange-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-orange-700"
+                      >Open</a
+                    >
+                  </td>
+                </tr>
+                <tr class="transition hover:bg-slate-50/80">
+                  <td class="px-4 py-4 sm:px-6 lg:pl-8">
+                    <p class="font-mono text-xs font-semibold text-slate-500">REQ-2026-0131</p>
+                    <p class="mt-0.5 font-semibold text-slate-900">Cross-unit handover checklist</p>
+                  </td>
+                  <td class="px-4 py-4 text-slate-600">IT &amp; Operations</td>
+                  <td class="px-4 py-4">
+                    <span class="text-xs font-semibold text-sky-800">Edited</span>
+                  </td>
+                  <td class="px-4 py-4 text-right lg:pr-8">
+                    <a
+                      href="auditor-review-action.html?edited=1"
+                      class="inline-flex rounded-full bg-orange-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-orange-700"
+                      >Open</a
+                    >
+                  </td>
+                </tr>
+                <tr class="transition hover:bg-slate-50/80">
+                  <td class="px-4 py-4 sm:px-6 lg:pl-8">
+                    <p class="font-mono text-xs font-semibold text-slate-500">REQ-2026-0138</p>
+                    <p class="mt-0.5 font-semibold text-slate-900">Budget alignment checkpoint</p>
+                  </td>
+                  <td class="px-4 py-4 text-slate-600">Juliana Rahman</td>
+                  <td class="px-4 py-4">
+                    <span class="text-xs font-semibold text-emerald-700">Accepted</span>
+                  </td>
+                  <td class="px-4 py-4 text-right lg:pr-8">
+                    <a
+                      href="auditor-review-action.html?status=accepted"
+                      class="inline-flex rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+                      >View</a
+                    >
+                  </td>
+                </tr>
+                <tr class="transition hover:bg-slate-50/80">
+                  <td class="px-4 py-4 sm:px-6 lg:pl-8">
+                    <p class="font-mono text-xs font-semibold text-slate-500">REQ-2026-0129</p>
+                    <p class="mt-0.5 font-semibold text-slate-900">Q2 milestone consolidation</p>
+                  </td>
+                  <td class="px-4 py-4 text-slate-600">Planning office</td>
+                  <td class="px-4 py-4">
+                    <span class="text-xs font-semibold text-slate-700">Changes requested</span>
+                  </td>
+                  <td class="px-4 py-4 text-right lg:pr-8">
+                    <a
+                      href="auditor-review-action.html?status=changes_requested"
+                      class="inline-flex rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+                      >View</a
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>

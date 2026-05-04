@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Track objective and action submissions through auditor inspection and approval" />
+    <title>My submissions — Operational Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { sidebar: "#1a1f36" },
+            fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"] },
+            boxShadow: {
+              soft: "0 8px 30px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.03)",
+              lift: "0 12px 40px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-full bg-slate-100 font-sans text-slate-900 antialiased">
+    <div class="flex min-h-screen">
+      <aside class="flex w-[72px] shrink-0 flex-col items-center bg-sidebar py-6 sm:w-20" aria-label="Main navigation">
+        <nav class="flex flex-1 flex-col items-center gap-3">
+          <a
+            href="dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Home"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+              />
+            </svg>
+          </a>
+          <a
+            href="notifications.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Notifications"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"
+              />
+            </svg>
+          </a>
+          <a
+            href="calender.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Calendar"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5a2.25 2.25 0 002.25-2.25m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5a2.25 2.25 0 012.25 2.25v7.5"
+              />
+            </svg>
+          </a>
+          <a
+            href="auditor/auditor-dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Auditor workspace"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664v.75h-4.5M4.5 15.75v-2.25m0 0h15m-15 0H3m9.75 0H9m9.75 0H15"
+              />
+            </svg>
+          </a>
+          <span
+            class="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500 text-white shadow-lg shadow-orange-500/30"
+            aria-current="page"
+            title="My submissions"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12h3.75M9 15h3.75M9 18.75h3.75m4.5-13.5V9M15 9v.75M15 12.75h3.75M15 15h3.75M15 17.25H9M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"
+              />
+            </svg>
+          </span>
+        </nav>
+        <div class="mt-auto flex flex-col items-center gap-3 border-t border-white/10 pt-6">
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Settings"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.37.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"
+              />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+          <a
+            href="login.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Log out"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"
+              />
+            </svg>
+          </a>
+        </div>
+      </aside>
+
+      <div
+        class="min-w-0 flex-1 overflow-x-hidden bg-gradient-to-b from-slate-100 via-gray-50 to-orange-50/25 p-4 sm:p-6 lg:p-8"
+      >
+        <header class="mb-8">
+          <nav
+            aria-label="Breadcrumb"
+            class="inline-flex flex-wrap items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur-sm sm:text-sm"
+          >
+            <a href="dashboard.html" class="text-orange-600 transition hover:text-orange-700">Dashboard</a>
+            <span class="text-slate-300" aria-hidden="true">/</span>
+            <span class="text-slate-800">My submissions</span>
+          </nav>
+          <p class="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Inspection &amp; approval</p>
+          <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Submission status</h1>
+          <p class="mt-2 max-w-2xl text-sm text-slate-600">
+            Objectives and actions you create through
+            <a href="add-operational-objectives.html" class="font-medium text-orange-600 hover:text-orange-700">Add operational objectives</a>
+            or
+            <a href="add-action.html" class="font-medium text-orange-600 hover:text-orange-700">Add action</a>
+            enter the same workflow auditors use: <span class="font-medium text-slate-800">inspect</span> the payload,
+            then <span class="font-medium text-slate-800">Accept submission</span> or
+            <span class="font-medium text-slate-800">Request changes</span> with field-level notes. Resubmissions show as
+            <span class="font-medium text-slate-800">Edited — awaiting re-review</span>.
+          </p>
+        </header>
+
+        <div class="mb-6 grid gap-4 sm:grid-cols-3">
+          <div class="rounded-2xl border border-amber-100 bg-white p-4 shadow-soft ring-1 ring-slate-200/50">
+            <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Pending review</p>
+            <p class="mt-1 text-2xl font-bold tabular-nums text-slate-900">2</p>
+            <p class="mt-1 text-xs text-slate-600">In auditor queues</p>
+          </div>
+          <div class="rounded-2xl border border-sky-100 bg-white p-4 shadow-soft ring-1 ring-slate-200/50">
+            <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Awaiting re-review</p>
+            <p class="mt-1 text-2xl font-bold tabular-nums text-slate-900">1</p>
+            <p class="mt-1 text-xs text-slate-600">After you applied edits</p>
+          </div>
+          <div class="rounded-2xl border border-emerald-100 bg-white p-4 shadow-soft ring-1 ring-slate-200/50">
+            <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Accepted</p>
+            <p class="mt-1 text-2xl font-bold tabular-nums text-slate-900">4</p>
+            <p class="mt-1 text-xs text-slate-600">This planning cycle</p>
+          </div>
+        </div>
+
+        <section
+          class="overflow-hidden rounded-3xl bg-white shadow-lift ring-1 ring-slate-200/60"
+          aria-labelledby="submissions-table-heading"
+        >
+          <div class="border-b border-slate-100 bg-gradient-to-r from-slate-50/95 via-white to-orange-50/20 px-6 py-5 sm:px-8">
+            <div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+              <div class="min-w-0">
+                <h2 id="submissions-table-heading" class="text-lg font-bold text-slate-900">Your recent submissions</h2>
+                <p class="mt-0.5 text-sm text-slate-600">
+                  Demo rows mirror statuses on
+                  <a href="auditor/auditor-queue-objectives.html" class="font-medium text-orange-600 hover:text-orange-700">objective</a>
+                  and
+                  <a href="auditor/auditor-queue-actions.html" class="font-medium text-orange-600 hover:text-orange-700">action</a>
+                  queues.
+                </p>
+              </div>
+              <div
+                id="submission-type-filters"
+                class="flex flex-wrap gap-2"
+                role="group"
+                aria-label="Filter submissions by type"
+              >
+                <button
+                  type="button"
+                  data-filter="all"
+                  aria-pressed="true"
+                  class="rounded-full bg-orange-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2"
+                >
+                  All
+                </button>
+                <button
+                  type="button"
+                  data-filter="action"
+                  aria-pressed="false"
+                  class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2"
+                >
+                  Actions
+                </button>
+                <button
+                  type="button"
+                  data-filter="objective"
+                  aria-pressed="false"
+                  class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2"
+                >
+                  Objectives
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-left text-sm">
+              <thead>
+                <tr class="border-b border-slate-100 bg-slate-50/80 text-[10px] font-bold uppercase tracking-wide text-slate-500">
+                  <th class="px-6 py-3 sm:px-8">Request</th>
+                  <th class="px-4 py-3">Type</th>
+                  <th class="px-4 py-3">Strategic perspective</th>
+                  <th class="px-4 py-3">Summary</th>
+                  <th class="px-4 py-3">Status</th>
+                  <th class="px-6 py-3 sm:px-8">Follow-up</th>
+                </tr>
+              </thead>
+              <tbody id="submissions-table-body" class="divide-y divide-slate-100">
+                <tr class="hover:bg-slate-50/50" data-submission-type="objective">
+                  <td class="whitespace-nowrap px-6 py-4 font-mono text-xs font-semibold text-slate-700 sm:px-8">REQ-2026-0141</td>
+                  <td class="px-4 py-4 text-slate-700">Objective</td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-semibold text-orange-900"
+                      >Catalysts</span
+                    >
+                  </td>
+                  <td class="max-w-xs px-4 py-4 text-slate-600">Improve research output visibility</td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-900"
+                      >Pending auditor review</span
+                    >
+                  </td>
+                  <td class="px-6 py-4 sm:px-8">
+                    <a href="auditor/auditor-review-objective.html" class="font-medium text-orange-600 hover:text-orange-700">View</a>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50/50" data-submission-type="objective">
+                  <td class="whitespace-nowrap px-6 py-4 font-mono text-xs font-semibold text-slate-700 sm:px-8">REQ-2026-0130</td>
+                  <td class="px-4 py-4 text-slate-700">Objective</td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-semibold text-sky-950"
+                      >Enablers</span
+                    >
+                  </td>
+                  <td class="max-w-xs px-4 py-4 text-slate-600">Facilities — digital core uptime</td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-semibold text-sky-950"
+                      >Edited — awaiting re-review</span
+                    >
+                  </td>
+                  <td class="px-6 py-4 sm:px-8">
+                    <a href="auditor/auditor-review-objective.html?edited=1" class="font-medium text-orange-600 hover:text-orange-700"
+                      >View edits</a
+                    >
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50/50" data-submission-type="action">
+                  <td class="whitespace-nowrap px-6 py-4 font-mono text-xs font-semibold text-slate-700 sm:px-8">REQ-2026-0112</td>
+                  <td class="px-4 py-4 text-slate-700">Action</td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-950"
+                      >Beneficiary</span
+                    >
+                  </td>
+                  <td class="max-w-xs px-4 py-4 text-slate-600">KPI mapping workshop rollout</td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-semibold text-slate-800"
+                      >Changes requested</span
+                    >
+                  </td>
+                  <td class="px-6 py-4 sm:px-8">
+                    <a href="add-action.html" class="font-medium text-orange-600 hover:text-orange-700">Edit</a>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50/50" data-submission-type="objective">
+                  <td class="whitespace-nowrap px-6 py-4 font-mono text-xs font-semibold text-slate-700 sm:px-8">REQ-2026-0098</td>
+                  <td class="px-4 py-4 text-slate-700">Objective</td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-900"
+                      >Stakeholders</span
+                    >
+                  </td>
+                  <td class="max-w-xs px-4 py-4 text-slate-600">Cross-unit reporting dashboard</td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-900"
+                      >Accepted</span
+                    >
+                  </td>
+                  <td class="px-6 py-4 sm:px-8">
+                    <a href="catalysts.html" class="font-medium text-orange-600 hover:text-orange-700">View in Catalysts</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var bar = document.getElementById("submission-type-filters");
+        var body = document.getElementById("submissions-table-body");
+        if (!bar || !body) return;
+        var rows = body.querySelectorAll("tr[data-submission-type]");
+        var buttons = bar.querySelectorAll("button[data-filter]");
+        var active =
+          "rounded-full bg-orange-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2";
+        var idle =
+          "rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2";
+        function apply(filter) {
+          buttons.forEach(function (btn) {
+            var on = btn.getAttribute("data-filter") === filter;
+            btn.setAttribute("aria-pressed", on ? "true" : "false");
+            btn.className = on ? active : idle;
+          });
+          rows.forEach(function (row) {
+            var t = row.getAttribute("data-submission-type");
+            var show =
+              filter === "all" ||
+              (filter === "objective" && t === "objective") ||
+              (filter === "action" && t === "action");
+            row.classList.toggle("hidden", !show);
+          });
+        }
+        bar.addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-filter]");
+          if (!btn || !bar.contains(btn)) return;
+          apply(btn.getAttribute("data-filter"));
+        });
+        apply("all");
+      })();
+    </script>
+  </body>
+</html>

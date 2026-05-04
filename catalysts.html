@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Catalysts — Operational Plan" />
+    <title>Catalysts — Operational Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { sidebar: "#1a1f36" },
+            fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"] },
+            boxShadow: {
+              soft: "0 8px 30px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.03)",
+              lift: "0 12px 40px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-full bg-slate-100 font-sans text-slate-900 antialiased">
+    <div class="flex min-h-screen">
+      <aside class="flex w-[72px] shrink-0 flex-col items-center bg-sidebar py-6 sm:w-20" aria-label="Main navigation">
+        <nav class="flex flex-1 flex-col items-center gap-3">
+          <a
+            href="dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Home"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+              />
+            </svg>
+          </a>
+          <a
+            href="notifications.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Notifications"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"
+              />
+            </svg>
+          </a>
+          <a
+            href="calender.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Calendar"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5a2.25 2.25 0 002.25-2.25m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5a2.25 2.25 0 012.25 2.25v7.5"
+              />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Projects"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2l2.8 2.8M5.6 18.4l2.8-2.8m7.2-7.2l2.8-2.8"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Analytics"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"
+              />
+            </svg>
+          </button>
+          <a
+            href="auditor/auditor-dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Auditor workspace"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664v.75h-4.5M4.5 15.75v-2.25m0 0h15m-15 0H3m9.75 0H9m9.75 0H15"
+              />
+            </svg>
+          </a>
+          <a
+            href="submission-status.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="My submissions"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12h3.75M9 15h3.75M9 18.75h3.75m4.5-13.5V9M15 9v.75M15 12.75h3.75M15 15h3.75M15 17.25H9M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"
+              />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="mt-1 flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Add"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </button>
+        </nav>
+        <div class="mt-auto flex flex-col items-center gap-3 border-t border-white/10 pt-6">
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Settings"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.37.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"
+              />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Log out"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"
+              />
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <div
+        class="min-w-0 flex-1 overflow-x-hidden bg-gradient-to-b from-slate-100 via-gray-50 to-orange-50/25 p-4 sm:p-6 lg:p-8"
+      >
+        <header class="mb-8 w-full min-w-0">
+          <nav
+            aria-label="Breadcrumb"
+            class="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur-sm sm:text-sm"
+          >
+            <a href="dashboard.html" class="text-orange-600 transition hover:text-orange-700">Dashboard</a>
+            <span class="text-slate-300" aria-hidden="true">/</span>
+            <span class="text-slate-800">Catalysts</span>
+          </nav>
+          <div class="mt-6 flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
+            <div
+              class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 text-white shadow-lg shadow-orange-500/30"
+              aria-hidden="true"
+            >
+              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"
+                />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Catalysts</h1>
+              <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                Explore strategic catalyst perspectives, drill into indicators, and review operational objectives in
+                one place.
+              </p>
+            </div>
+          </div>
+        </header>
+
+        <section
+          class="mb-8 overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-900 shadow-lift ring-1 ring-slate-900/10"
+          aria-labelledby="catalysts-glance-heading"
+        >
+          <div
+            class="relative flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 px-5 py-4 sm:px-6"
+          >
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-orange-500/15 via-transparent to-transparent" aria-hidden="true"></div>
+            <div class="relative">
+              <h2 id="catalysts-glance-heading" class="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-300/90">
+                Summary
+              </h2>
+              <p class="mt-1 text-sm font-semibold text-white">Catalyst layer · 2026 operational plan</p>
+            </div>
+            <div class="relative flex flex-wrap items-center gap-3">
+              <time
+                class="rounded-lg bg-orange-500/20 px-3 py-1.5 text-xs font-semibold tabular-nums text-orange-100 ring-1 ring-orange-400/30"
+                datetime="2026-03-28"
+                >28 Mar 2026</time
+              >
+            </div>
+          </div>
+          <div
+            class="grid divide-y divide-slate-200/80 bg-gradient-to-b from-slate-50 to-white sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-3"
+          >
+            <div class="p-5 sm:p-6" role="group" aria-label="Catalyst coverage">
+              <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Catalysts modeled</p>
+              <p class="mt-2 flex items-baseline gap-2">
+                <span class="text-4xl font-bold tabular-nums tracking-tight text-slate-900">5</span>
+                <span class="text-sm font-medium text-slate-500">C1–C5</span>
+              </p>
+              <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-slate-200">
+                <div class="h-full rounded-full bg-gradient-to-r from-orange-400 to-orange-600" style="width: 100%"></div>
+              </div>
+              <p class="mt-2 text-[11px] font-medium text-slate-600">Model coverage 100%</p>
+            </div>
+            <div class="p-5 sm:p-6" role="group" aria-label="Operational objectives">
+              <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Operational objectives</p>
+              <p
+                id="catalysts-glance-obj-count"
+                class="mt-2 text-4xl font-bold tabular-nums tracking-tight text-slate-900"
+              >
+                —
+              </p>
+              <p id="catalysts-glance-obj-sub" class="mt-1 text-xs text-slate-600">In the active strategic perspective</p>
+            </div>
+            <div class="p-5 sm:p-6 sm:col-span-2 lg:col-span-1" role="group" aria-label="Objective status in this perspective">
+              <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Objective status</p>
+              <div
+                id="catalysts-glance-obj-status-bar"
+                class="mt-3 flex h-2 w-full min-w-0 overflow-hidden rounded-full ring-1 ring-slate-200/70"
+              ></div>
+              <div id="catalysts-glance-obj-status-legend" class="mt-2 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-slate-600"></div>
+              <p id="catalysts-glance-obj-status-caption" class="mt-2 text-[11px] text-slate-500"></p>
+            </div>
+          </div>
+        </section>
+
+        <div class="w-full min-w-0">
+          <div
+            class="overflow-hidden rounded-3xl bg-white shadow-lift ring-1 ring-slate-200/60"
+            aria-labelledby="catalysts-nav-heading"
+          >
+            <div
+              class="border-b border-slate-100 bg-gradient-to-r from-slate-50/90 via-white to-orange-50/30 px-6 py-4 sm:px-8 sm:py-5"
+            >
+              <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">Strategic perspective</p>
+              <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
+                Choose <span class="font-semibold text-slate-800">C1–C5</span>. C1 includes sub-sections, indicator
+                detail, and linked operational objectives.
+              </p>
+            </div>
+            <div class="p-6 sm:p-8">
+            <h2 id="catalysts-nav-heading" class="sr-only">Catalyst sections</h2>
+            <nav class="mb-8" aria-label="Catalyst items">
+              <p id="catalyst-tabs-label" class="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Select perspective
+              </p>
+              <div
+                role="tablist"
+                aria-labelledby="catalyst-tabs-label"
+                class="flex flex-wrap gap-1 rounded-2xl bg-slate-100/90 p-1.5 shadow-inner ring-1 ring-slate-200/50"
+                id="catalyst-tabs"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-c1"
+                  aria-selected="true"
+                  aria-controls="catalyst-panel"
+                  data-key="c1"
+                  class="catalyst-tab min-w-[3.25rem] rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/45 focus-visible:ring-offset-2"
+                >
+                  C1
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-c2"
+                  aria-selected="false"
+                  aria-controls="catalyst-panel"
+                  data-key="c2"
+                  class="catalyst-tab min-w-[3.25rem] rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/45 focus-visible:ring-offset-2"
+                >
+                  C2
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-c3"
+                  aria-selected="false"
+                  aria-controls="catalyst-panel"
+                  data-key="c3"
+                  class="catalyst-tab min-w-[3.25rem] rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/45 focus-visible:ring-offset-2"
+                >
+                  C3
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-c4"
+                  aria-selected="false"
+                  aria-controls="catalyst-panel"
+                  data-key="c4"
+                  class="catalyst-tab min-w-[3.25rem] rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/45 focus-visible:ring-offset-2"
+                >
+                  C4
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-c5"
+                  aria-selected="false"
+                  aria-controls="catalyst-panel"
+                  data-key="c5"
+                  class="catalyst-tab min-w-[3.25rem] rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/45 focus-visible:ring-offset-2"
+                >
+                  C5
+                </button>
+              </div>
+            </nav>
+
+            <article
+              id="catalyst-panel"
+              role="tabpanel"
+              aria-labelledby="tab-c1"
+              class="relative overflow-hidden rounded-2xl border border-orange-200/50 bg-gradient-to-br from-orange-50/90 via-white to-amber-50/40 p-5 shadow-inner ring-1 ring-orange-100/40 sm:p-7"
+            >
+              <div
+                class="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-orange-300/15 blur-3xl"
+                aria-hidden="true"
+              ></div>
+              <div
+                class="pointer-events-none absolute -bottom-20 -left-16 h-48 w-48 rounded-full bg-amber-200/20 blur-3xl"
+                aria-hidden="true"
+              ></div>
+              <div class="relative">
+              <div
+                class="flex flex-col gap-4 border-b border-orange-200/40 pb-5 sm:flex-row sm:items-end sm:justify-between sm:gap-6"
+              >
+                <div class="min-w-0">
+                  <p class="text-[11px] font-bold uppercase tracking-[0.1em] text-orange-800/60">Current perspective</p>
+                  <h3 id="catalyst-card-title" class="mt-1.5 text-lg font-bold leading-snug text-slate-900 sm:text-xl">
+                    C1 — Institutional direction
+                  </h3>
+                </div>
+                <div id="catalyst-sub-wrap" class="w-full shrink-0 sm:w-auto sm:min-w-[13rem]">
+                  <label
+                    for="catalyst-sub"
+                    class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600"
+                    >Sub-section</label
+                  >
+                  <div class="relative">
+                    <select
+                      id="catalyst-sub"
+                      class="w-full cursor-pointer appearance-none rounded-xl border border-slate-200/90 bg-white py-2.5 pl-3 pr-10 text-sm font-semibold text-slate-800 shadow-sm outline-none transition hover:border-orange-200 hover:shadow-md focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
+                      aria-label="Choose C1 sub-section"
+                    ></select>
+                    <span
+                      class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                      aria-hidden="true"
+                    >
+                      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="relative mt-6">
+                <p class="mb-3 text-xs font-bold uppercase tracking-wide text-orange-900/50">Key indicator</p>
+                <div id="catalyst-detail"></div>
+              </div>
+
+              <section
+                id="operational-objectives-wrap"
+                class="relative mt-8 hidden overflow-hidden rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-soft ring-1 ring-slate-200/50 backdrop-blur-sm sm:p-6"
+                aria-live="polite"
+              >
+                <div
+                  class="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-orange-400 to-amber-500"
+                  aria-hidden="true"
+                ></div>
+                <div class="pl-3 sm:pl-4">
+                  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                    <div class="flex items-start gap-3">
+                      <span
+                        class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white shadow-md"
+                        aria-hidden="true"
+                      >
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664v.75h-4.5M4.5 15.75v-2.25m0 0h15m-15 0H3m9.75 0H9m9.75 0H15"
+                          />
+                        </svg>
+                      </span>
+                      <div>
+                        <h4 class="text-base font-bold text-slate-900 sm:text-lg">Operational objectives</h4>
+                        <p class="mt-0.5 text-xs leading-relaxed text-slate-500 sm:text-sm">
+                          Objectives for the active sub-section. Each card can include an action plan.
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      id="add-objective-btn"
+                      class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-orange-200 bg-orange-50/90 px-4 py-2.5 text-sm font-semibold text-orange-800 shadow-sm transition hover:border-orange-300 hover:bg-orange-100/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/45 focus-visible:ring-offset-2 sm:w-auto"
+                    >
+                      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                      </svg>
+                      Add objective
+                    </button>
+                  </div>
+                  <div id="operational-objectives-detail" class="mt-5"></div>
+                </div>
+              </section>
+              </div>
+            </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="objective-detail-modal"
+      class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="objective-detail-modal-title"
+    >
+      <button
+        type="button"
+        class="absolute inset-0 bg-slate-900/50 backdrop-blur-[2px] transition hover:bg-slate-900/55"
+        aria-label="Close objective details"
+        data-objective-modal-backdrop
+      ></button>
+      <div
+        class="relative z-10 flex max-h-[min(90vh,42rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-lift ring-1 ring-slate-200/80"
+      >
+        <div class="flex shrink-0 items-start justify-between gap-3 border-b border-slate-100 bg-gradient-to-r from-slate-50/90 to-white px-5 py-4 sm:px-6">
+          <h2 id="objective-detail-modal-title" class="text-base font-bold text-slate-900 sm:text-lg">
+            Objective details
+          </h2>
+          <button
+            type="button"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/40"
+            aria-label="Close"
+            data-objective-modal-close
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="objective-detail-modal-body" class="min-h-0 flex-1 overflow-y-auto px-5 py-4 sm:px-6 sm:py-5"></div>
+        <div
+          id="objective-detail-modal-footer"
+          class="hidden shrink-0 border-t border-slate-100 bg-slate-50/80 px-5 py-3 sm:px-6"
+        ></div>
+      </div>
+    </div>
+
+    <div
+      id="achievement-edit-modal"
+      class="fixed inset-0 z-[110] hidden items-center justify-center p-4 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="achievement-edit-modal-title"
+    >
+      <button
+        type="button"
+        class="absolute inset-0 bg-slate-900/50 backdrop-blur-[2px] transition hover:bg-slate-900/55"
+        aria-label="Close achievement editor"
+        data-achievement-modal-backdrop
+      ></button>
+      <div
+        class="relative z-10 flex max-h-[min(90vh,32rem)] w-full max-w-md flex-col overflow-hidden rounded-2xl bg-white shadow-lift ring-1 ring-slate-200/80"
+      >
+        <div class="flex shrink-0 items-start justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
+          <h2 id="achievement-edit-modal-title" class="text-base font-bold text-slate-900">Edit achievement rate</h2>
+          <button
+            type="button"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/40"
+            aria-label="Close"
+            data-achievement-modal-close
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <form id="achievement-edit-form" class="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-4 sm:px-6 sm:py-5">
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-2">
+            <label class="block">
+              <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">2023</span>
+              <input
+                type="text"
+                name="y2023"
+                class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400/25"
+              />
+            </label>
+            <label class="block">
+              <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">2024</span>
+              <input
+                type="text"
+                name="y2024"
+                class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400/25"
+              />
+            </label>
+            <label class="block">
+              <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">2025</span>
+              <input
+                type="text"
+                name="y2025"
+                class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400/25"
+              />
+            </label>
+            <label class="block">
+              <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">2026</span>
+              <input
+                type="text"
+                name="y2026"
+                class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400/25"
+              />
+            </label>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+            <button
+              type="submit"
+              class="inline-flex flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-orange-500/25 transition hover:from-orange-600 hover:to-orange-700 sm:flex-none sm:px-6"
+            >
+              Save
+            </button>
+            <button
+              type="button"
+              id="achievement-edit-cancel"
+              class="inline-flex flex-1 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50 sm:flex-none"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var data = {
+          c1: {
+            title: "C1 — Institutional direction",
+            body:
+              "Clear mission, vision, and priorities that guide annual operational choices. This catalyst ensures initiatives align with governing mandates and measurable institutional outcomes.",
+            subs: [
+              {
+                label: "C1.1",
+                definition: "dgjtgbgb9hi9irg9rb9",
+                owner: "Office of Strategy & Planning",
+                targetValue: "85%",
+                achievement: { "2023": "72%", "2024": "78%", "2025": "81%", "2026": "76%" },
+                operationalObjectives: [
+                  {
+                    regulatoryEntity: "Ministry of Higher Education",
+                    objective: "Align institutional KPIs with national quality benchmarks",
+                    objectiveExecutionIndicator:
+                      "% of faculties with KPIs mapped to national indicators and signed annual attestation",
+                    executionIndicatorDescription:
+                      "Establish an annual review cycle so each faculty maps its operational targets to national indicators, with documented evidence and sign-off from academic leadership.",
+                    indicatorOwnerWithinEntity: "Director, Strategy & Planning",
+                    targetValue: "88%",
+                    achievement: { "2023": "70%", "2024": "75%", "2025": "80%", "2026": "82%" },
+                    objectiveStatus: "Didn't reach the target value",
+                    requestStatus: "Accepted",
+                  },
+                  {
+                    regulatoryEntity: "University Board",
+                    objective: "Publish an integrated institutional performance report",
+                    objectiveExecutionIndicator:
+                      "Integrated report published on schedule with governance approval recorded",
+                    executionIndicatorDescription:
+                      "Produce one consolidated report each year covering teaching, research, and service metrics, approved by governance before external submission.",
+                    indicatorOwnerWithinEntity: "Deputy President, Institutional Development",
+                    targetValue: "100% on-time",
+                    achievement: { "2023": "Yes", "2024": "Yes", "2025": "Delayed Q1", "2026": "—" },
+                    objectiveStatus: "Reached the target value",
+                    requestStatus: "Accepted",
+                  },
+                ],
+              },
+              {
+                label: "C2.2",
+                definition: "Cross-catalyst coordination index and shared KPI adherence across units.",
+                owner: "Operational Excellence Unit",
+                targetValue: "90%",
+                achievement: { "2023": "65%", "2024": "71%", "2025": "74%", "2026": "—" },
+                operationalObjectives: [
+                  {
+                    regulatoryEntity: "Accreditation & Quality Commission",
+                    objective: "Unified reporting for cross-unit operational metrics",
+                    objectiveExecutionIndicator:
+                      "Share of units reporting via unified dashboard on the agreed monthly close",
+                    executionIndicatorDescription:
+                      "Roll out a single dashboard and data definitions so all units report the same indicators on the same schedule, reducing reconciliation effort at year-end.",
+                    indicatorOwnerWithinEntity: "Head, Operational Excellence Unit",
+                    targetValue: "92%",
+                    achievement: { "2023": "60%", "2024": "68%", "2025": "73%", "2026": "79%" },
+                    objectiveStatus: "Above the target value",
+                    requestStatus: "Pending review",
+                  },
+                  {
+                    regulatoryEntity: "Internal Audit",
+                    objective: "Quarterly data-quality attestations by unit heads",
+                    objectiveExecutionIndicator:
+                      "% of quarters with signed attestations and no open critical data-quality exceptions",
+                    executionIndicatorDescription:
+                      "Each unit head signs off on indicator definitions and source data every quarter; exceptions are logged and remediated within 30 days.",
+                    indicatorOwnerWithinEntity: "Risk & Compliance Manager",
+                    targetValue: "≥ 95% clean quarters",
+                    achievement: { "2023": "88%", "2024": "91%", "2025": "94%", "2026": "—" },
+                    objectiveStatus: "Didn't reach the target value",
+                    requestStatus: "Accepted",
+                  },
+                ],
+              },
+            ],
+          },
+          c2: {
+            title: "C2 — People and capacity",
+            body:
+              "Workforce planning, skills development, and leadership pipelines that enable delivery. Focus on roles, training, and culture so teams can execute the plan with confidence.",
+          },
+          c3: {
+            title: "C3 — Processes and systems",
+            body:
+              "Standard workflows, digital tools, and quality checks that reduce friction. Strong processes turn strategy into repeatable execution and reliable reporting.",
+          },
+          c4: {
+            title: "C4 — Partnerships and resources",
+            body:
+              "Funding, suppliers, and external stakeholders coordinated with internal priorities. This catalyst secures the relationships and assets needed at the right time.",
+          },
+          c5: {
+            title: "C5 — Monitoring and improvement",
+            body:
+              "Indicators, reviews, and feedback loops that show progress and trigger course corrections. Continuous learning keeps the operational plan relevant through the year.",
+          },
+        };
+
+        var tabs = document.querySelectorAll(".catalyst-tab");
+        var titleEl = document.getElementById("catalyst-card-title");
+        var detailEl = document.getElementById("catalyst-detail");
+        var ooWrap = document.getElementById("operational-objectives-wrap");
+        var ooDetailEl = document.getElementById("operational-objectives-detail");
+        var panel = document.getElementById("catalyst-panel");
+        var subWrap = document.getElementById("catalyst-sub-wrap");
+        var subSelect = document.getElementById("catalyst-sub");
+        var achievementYears = ["2023", "2024", "2025", "2026"];
+        var objectiveModal = document.getElementById("objective-detail-modal");
+        var objectiveModalBody = document.getElementById("objective-detail-modal-body");
+        var objectiveModalTitle = document.getElementById("objective-detail-modal-title");
+        var objectiveModalFooter = document.getElementById("objective-detail-modal-footer");
+        var achievementEditModal = document.getElementById("achievement-edit-modal");
+        var achievementEditForm = document.getElementById("achievement-edit-form");
+
+        var currentCatalystKey = "c1";
+        var currentSubIndex = 0;
+        var objectiveModalCtx = null;
+        var achievementEditOwner = null;
+
+        function getCurrentSub() {
+          var item = data[currentCatalystKey];
+          if (!item || !Array.isArray(item.subs)) return null;
+          return item.subs[currentSubIndex] || null;
+        }
+
+        function refreshSubViews() {
+          var item = data[currentCatalystKey];
+          if (!item || !Array.isArray(item.subs)) return;
+          var sub = item.subs[currentSubIndex];
+          if (!sub) return;
+          renderStructuredDetail(detailEl, sub);
+          renderOperationalObjectives(ooDetailEl, sub, item.title);
+          updateCatalystsGlance(currentCatalystKey);
+        }
+
+        function openObjectiveModal() {
+          if (!objectiveModal) return;
+          objectiveModal.classList.remove("hidden");
+          objectiveModal.classList.add("flex");
+          document.documentElement.classList.add("overflow-hidden");
+        }
+
+        function closeObjectiveModal() {
+          if (!objectiveModal) return;
+          objectiveModal.classList.add("hidden");
+          objectiveModal.classList.remove("flex");
+          document.documentElement.classList.remove("overflow-hidden");
+          if (objectiveModalFooter) {
+            objectiveModalFooter.classList.add("hidden");
+            objectiveModalFooter.innerHTML = "";
+          }
+          objectiveModalCtx = null;
+        }
+
+        function openAchievementEditModal(owner) {
+          if (!achievementEditModal || !achievementEditForm || !owner) return;
+          if (!owner.achievement) owner.achievement = {};
+          achievementEditOwner = owner;
+          achievementYears.forEach(function (y) {
+            var inp = achievementEditForm.querySelector('[name="y' + y + '"]');
+            if (inp) {
+              var v = owner.achievement[y];
+              inp.value = v != null && v !== "" ? String(v) : "";
+            }
+          });
+          achievementEditModal.classList.remove("hidden");
+          achievementEditModal.classList.add("flex");
+        }
+
+        function closeAchievementEditModal() {
+          if (!achievementEditModal) return;
+          achievementEditModal.classList.add("hidden");
+          achievementEditModal.classList.remove("flex");
+          achievementEditOwner = null;
+        }
+
+        function setObjectiveModalFooterReadonly() {
+          if (!objectiveModalFooter) return;
+          objectiveModalFooter.classList.remove("hidden");
+          objectiveModalFooter.innerHTML = "";
+          var editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className =
+            "inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/40 focus-visible:ring-offset-2 sm:w-auto";
+          editBtn.textContent = "Edit details";
+          editBtn.addEventListener("click", showObjectiveDetailEditForm);
+          objectiveModalFooter.appendChild(editBtn);
+        }
+
+        function setObjectiveModalFooterEditing() {
+          if (!objectiveModalFooter) return;
+          objectiveModalFooter.innerHTML = "";
+          var saveBtn = document.createElement("button");
+          saveBtn.type = "button";
+          saveBtn.className =
+            "inline-flex flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-orange-500/25 transition hover:from-orange-600 hover:to-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 sm:flex-none sm:px-6";
+          saveBtn.textContent = "Save";
+          saveBtn.addEventListener("click", saveObjectiveDetailEdit);
+          var cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className =
+            "inline-flex flex-1 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/40 sm:flex-none";
+          cancelBtn.textContent = "Cancel";
+          cancelBtn.addEventListener("click", function () {
+            if (objectiveModalCtx) {
+              populateObjectiveModal(
+                objectiveModalCtx.oo,
+                objectiveModalCtx.index,
+                objectiveModalCtx.subLabel,
+                objectiveModalCtx.catalystFullTitle
+              );
+            }
+          });
+          var row = document.createElement("div");
+          row.className = "flex flex-wrap gap-2";
+          row.appendChild(saveBtn);
+          row.appendChild(cancelBtn);
+          objectiveModalFooter.appendChild(row);
+        }
+
+        function showObjectiveDetailEditForm() {
+          if (!objectiveModalCtx || !objectiveModalBody) return;
+          var oo = objectiveModalCtx.oo;
+          objectiveModalBody.innerHTML = "";
+          var form = document.createElement("div");
+          form.className = "space-y-3";
+          form.id = "objective-inline-edit-fields";
+
+          function field(name, label, value, multiline) {
+            var lab = document.createElement("label");
+            lab.className = "block";
+            var sp = document.createElement("span");
+            sp.className = "text-[11px] font-bold uppercase tracking-wide text-slate-500";
+            sp.textContent = label;
+            var input;
+            if (multiline) {
+              input = document.createElement("textarea");
+              input.rows = 3;
+              input.className =
+                "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400/25";
+            } else {
+              input = document.createElement("input");
+              input.type = "text";
+              input.className =
+                "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400/25";
+            }
+            input.name = name;
+            input.value = value != null ? String(value) : "";
+            lab.appendChild(sp);
+            lab.appendChild(input);
+            return lab;
+          }
+
+          form.appendChild(field("regulatoryEntity", "Regulatory entity", oo.regulatoryEntity || "", false));
+          form.appendChild(field("objective", "Operational objective", oo.objective || "", false));
+          form.appendChild(
+            field("objectiveExecutionIndicator", "objective execution Indicator", oo.objectiveExecutionIndicator || "", true)
+          );
+          form.appendChild(
+            field(
+              "executionIndicatorDescription",
+              "execution Indicator description",
+              oo.executionIndicatorDescription || oo.objectiveDesc || "",
+              true
+            )
+          );
+          form.appendChild(
+            field(
+              "indicatorOwnerWithinEntity",
+              "Indicator owner within the entity",
+              oo.indicatorOwnerWithinEntity || "",
+              false
+            )
+          );
+          form.appendChild(field("targetValue", "Target value", oo.targetValue || "", false));
+
+          objectiveModalBody.appendChild(form);
+          setObjectiveModalFooterEditing();
+        }
+
+        function saveObjectiveDetailEdit() {
+          if (!objectiveModalCtx) return;
+          var oo = objectiveModalCtx.oo;
+          var form = document.getElementById("objective-inline-edit-fields");
+          if (!form) return;
+          function val(name) {
+            var el = form.querySelector("[name=\"" + name + "\"]");
+            return el ? el.value.trim() : "";
+          }
+          oo.regulatoryEntity = val("regulatoryEntity");
+          oo.objective = val("objective");
+          oo.objectiveExecutionIndicator = val("objectiveExecutionIndicator");
+          oo.executionIndicatorDescription = val("executionIndicatorDescription");
+          oo.indicatorOwnerWithinEntity = val("indicatorOwnerWithinEntity");
+          oo.targetValue = val("targetValue");
+          refreshSubViews();
+          populateObjectiveModal(
+            oo,
+            objectiveModalCtx.index,
+            objectiveModalCtx.subLabel,
+            objectiveModalCtx.catalystFullTitle
+          );
+        }
+
+        function populateObjectiveModal(oo, index, subLabel, catalystFullTitle) {
+          objectiveModalCtx = {
+            oo: oo,
+            index: index,
+            subLabel: subLabel,
+            catalystFullTitle: catalystFullTitle || catalystPerspectiveLabel(titleEl.textContent),
+          };
+          objectiveModalTitle.textContent =
+            "Objective " + String(index + 1) + (subLabel ? " · " + subLabel : "");
+          objectiveModalBody.innerHTML = "";
+          var wrap = document.createElement("div");
+          wrap.className = "space-y-2.5 sm:space-y-3";
+          appendOOField(wrap, "Regulatory entity", document.createTextNode(oo.regulatoryEntity || "—"));
+          appendOOField(wrap, "Operational objective", document.createTextNode(oo.objective || "—"));
+          var oei = document.createElement("p");
+          oei.className = "whitespace-pre-wrap break-words";
+          oei.textContent = oo.objectiveExecutionIndicator || "—";
+          appendOOField(wrap, "objective execution Indicator", oei);
+          var desc = document.createElement("p");
+          desc.className = "text-sm leading-relaxed";
+          desc.textContent = oo.executionIndicatorDescription || oo.objectiveDesc || "—";
+          appendOOField(wrap, "execution Indicator description", desc);
+          appendOOField(
+            wrap,
+            "Indicator owner within the entity",
+            document.createTextNode(oo.indicatorOwnerWithinEntity || "—")
+          );
+          appendOOField(wrap, "Target value", document.createTextNode(oo.targetValue || "—"));
+          objectiveModalBody.appendChild(wrap);
+          setObjectiveModalFooterReadonly();
+        }
+
+        var active =
+          "bg-white text-orange-600 shadow-md shadow-orange-500/10 ring-1 ring-slate-200/70";
+        var inactive =
+          "text-slate-600 hover:bg-white/80 hover:text-slate-900 hover:shadow-sm";
+        var tabBase =
+          "catalyst-tab min-w-[3.25rem] rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/45 focus-visible:ring-offset-2 ";
+
+        function renderPlainDetail(container, body) {
+          container.innerHTML = "";
+          var box = document.createElement("div");
+          box.className =
+            "rounded-2xl border border-slate-200/60 bg-white/90 p-5 shadow-sm ring-1 ring-white/60 backdrop-blur-sm sm:p-6";
+          var p = document.createElement("p");
+          p.className = "text-sm leading-relaxed text-slate-600 sm:text-base";
+          p.textContent = body;
+          box.appendChild(p);
+          container.appendChild(box);
+        }
+
+        function addLabeledBlock(container, labelText, contentNode) {
+          var block = document.createElement("div");
+          block.className =
+            "rounded-xl border border-white/60 bg-white/95 p-4 shadow-sm ring-1 ring-slate-200/40 transition hover:ring-orange-100/60";
+          var lab = document.createElement("p");
+          lab.className = "text-[11px] font-bold uppercase tracking-wide text-slate-500";
+          lab.textContent = labelText;
+          var inner = document.createElement("div");
+          inner.className = "mt-1.5 text-sm text-slate-800 sm:text-base";
+          inner.appendChild(contentNode);
+          block.appendChild(lab);
+          block.appendChild(inner);
+          container.appendChild(block);
+        }
+
+        function appendAchievementBlock(wrap, owner, compact) {
+          if (!owner) return;
+          if (!owner.achievement) owner.achievement = {};
+          var achBlock = document.createElement("div");
+          achBlock.className = compact
+            ? "rounded-xl border border-slate-200/50 bg-gradient-to-b from-slate-50 to-white p-3 ring-1 ring-slate-100 sm:p-4"
+            : "rounded-xl border border-orange-100/60 bg-gradient-to-b from-white to-orange-50/30 p-4 shadow-sm ring-1 ring-slate-200/40";
+          var headRow = document.createElement("div");
+          headRow.className = "mb-2 flex flex-wrap items-center justify-between gap-2";
+          var achTitle = document.createElement("p");
+          achTitle.className = "text-[11px] font-bold uppercase tracking-wide text-slate-500";
+          achTitle.textContent = "Achievement rate";
+          var editAchBtn = document.createElement("button");
+          editAchBtn.type = "button";
+          editAchBtn.className =
+            "shrink-0 rounded-lg border border-orange-200/80 bg-white px-2.5 py-1 text-xs font-semibold text-orange-700 shadow-sm transition hover:bg-orange-50 hover:border-orange-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/40";
+          editAchBtn.textContent = "Edit achievement";
+          editAchBtn.setAttribute("aria-label", "Edit achievement rate");
+          editAchBtn.addEventListener("click", function () {
+            openAchievementEditModal(owner);
+          });
+          headRow.appendChild(achTitle);
+          headRow.appendChild(editAchBtn);
+          achBlock.appendChild(headRow);
+          var grid = document.createElement("div");
+          grid.className = "mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3";
+          var ach = owner.achievement || {};
+          achievementYears.forEach(function (y) {
+            var cell = document.createElement("div");
+            cell.className = compact
+              ? "rounded-xl bg-white px-2.5 py-2.5 ring-1 ring-slate-200/50 sm:px-3"
+              : "rounded-xl bg-gradient-to-br from-orange-50 to-amber-50/50 px-3 py-2.5 ring-1 ring-orange-100/70";
+            var yl = document.createElement("p");
+            yl.className = "text-[11px] font-semibold uppercase tracking-wide text-slate-500";
+            yl.textContent = y;
+            var vl = document.createElement("p");
+            vl.className = "mt-1 text-sm font-bold text-slate-900 sm:text-base";
+            vl.textContent = ach[y] != null && ach[y] !== "" ? ach[y] : "—";
+            cell.appendChild(yl);
+            cell.appendChild(vl);
+            grid.appendChild(cell);
+          });
+          achBlock.appendChild(grid);
+          wrap.appendChild(achBlock);
+        }
+
+        function renderStructuredDetail(container, sub) {
+          container.innerHTML = "";
+          var wrap = document.createElement("div");
+          wrap.className = "space-y-3 sm:space-y-4";
+
+          var indicatorLine = document.createElement("span");
+          var code = document.createElement("span");
+          code.className = "font-semibold text-orange-700";
+          code.textContent = (sub.label || "—") + ": ";
+          indicatorLine.appendChild(code);
+          indicatorLine.appendChild(document.createTextNode(sub.definition != null ? sub.definition : "—"));
+          addLabeledBlock(wrap, "Indicator", indicatorLine);
+
+          var ownerTxt = document.createTextNode(sub.owner || "—");
+          addLabeledBlock(wrap, "Indicator owner", ownerTxt);
+
+          var targetTxt = document.createTextNode(sub.targetValue || "—");
+          addLabeledBlock(wrap, "Target value", targetTxt);
+
+          appendAchievementBlock(wrap, sub);
+
+          container.appendChild(wrap);
+        }
+
+        function catalystPerspectiveLabel(fullTitle) {
+          var m = (fullTitle || "").match(/^C\d+\s*—\s*(.+)$/);
+          return m ? m[1].trim() : "Institutional direction";
+        }
+
+        function appendOOField(cardBody, labelText, contentNode) {
+          var d = document.createElement("div");
+          d.className =
+            "rounded-xl border border-slate-100 bg-slate-50/80 px-3 py-2.5 transition hover:border-slate-200 hover:bg-white sm:px-4";
+          var l = document.createElement("p");
+          l.className = "text-[11px] font-bold uppercase tracking-wide text-slate-500";
+          l.textContent = labelText;
+          var v = document.createElement("div");
+          v.className = "mt-1 text-sm leading-relaxed text-slate-800";
+          v.appendChild(contentNode);
+          d.appendChild(l);
+          d.appendChild(v);
+          cardBody.appendChild(d);
+        }
+
+        function normalizeOoStatus(s) {
+          return (s || "").toLowerCase();
+        }
+
+        function defaultObjectiveTargetStatus() {
+          return "Didn't reach the target value";
+        }
+
+        function mixLegendItem(colorClass, label, n) {
+          var sp = document.createElement("span");
+          var dot = document.createElement("span");
+          dot.className = "mr-1 inline-block h-2 w-2 rounded-sm align-middle " + colorClass;
+          sp.appendChild(dot);
+          sp.appendChild(document.createTextNode(label + " " + String(n)));
+          return sp;
+        }
+
+        function bucketTargetValueStatus(oo) {
+          var s = normalizeOoStatus((oo && oo.objectiveStatus) || "");
+          if (s.indexOf("above") >= 0) return "above";
+          if (s.indexOf("didn't") >= 0 || s.indexOf("did not") >= 0 || s.indexOf("not reach") >= 0) {
+            return "below";
+          }
+          if (s.indexOf("reached") >= 0) return "on_target";
+          return "below";
+        }
+
+        function buildOoStatusPill(statusLabel, compact) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = true;
+          var bucket = bucketTargetValueStatus({ objectiveStatus: statusLabel });
+          var base = compact
+            ? "inline-flex shrink-0 cursor-not-allowed select-none items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-left shadow-sm transition disabled:pointer-events-none disabled:opacity-100 "
+            : "inline-flex w-full cursor-not-allowed select-none items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold shadow-sm transition sm:w-auto disabled:pointer-events-none disabled:opacity-100 ";
+          var dot = document.createElement("span");
+          dot.setAttribute("aria-hidden", "true");
+          if (bucket === "above") {
+            btn.className =
+              base +
+              "border-sky-200 bg-gradient-to-b from-sky-50 to-sky-100/80 text-sky-950 ring-1 ring-sky-100/80";
+            dot.className = "mt-0.5 h-1.5 w-1.5 shrink-0 self-start rounded-full bg-sky-500 shadow-sm ring-2 ring-sky-200/80";
+          } else if (bucket === "on_target") {
+            btn.className =
+              base +
+              "border-emerald-200 bg-gradient-to-b from-emerald-50 to-emerald-100/80 text-emerald-950 ring-1 ring-emerald-100/80";
+            dot.className = "mt-0.5 h-1.5 w-1.5 shrink-0 self-start rounded-full bg-emerald-500 shadow-sm ring-2 ring-emerald-200/80";
+          } else {
+            btn.className =
+              base +
+              "border-rose-200/90 bg-gradient-to-b from-rose-50 to-rose-100/80 text-rose-950 ring-1 ring-rose-100/70";
+            dot.className = "mt-0.5 h-1.5 w-1.5 shrink-0 self-start rounded-full bg-rose-500 shadow-sm ring-2 ring-rose-200/80";
+          }
+          btn.setAttribute("aria-label", "Objective target status: " + statusLabel);
+          var lbl = document.createElement("span");
+          lbl.className = compact ? "max-w-[11rem] text-[10px] font-semibold leading-snug" : "";
+          lbl.textContent = statusLabel;
+          btn.appendChild(dot);
+          btn.appendChild(lbl);
+          return btn;
+        }
+
+        function buildRequestStatusPill(requestLabel) {
+          var wrap = document.createElement("span");
+          wrap.className =
+            "inline-flex max-w-full items-center rounded-xl border border-amber-200/90 bg-gradient-to-b from-amber-50 to-amber-100/60 px-2.5 py-1.5 text-[10px] font-semibold leading-snug text-amber-950 ring-1 ring-amber-100/70";
+          wrap.textContent =
+            requestLabel && String(requestLabel).trim() !== "" ? String(requestLabel).trim() : "—";
+          return wrap;
+        }
+
+        function flattenObjectivesForCatalyst(catalystKey) {
+          var item = data[catalystKey];
+          var out = [];
+          if (!item || !Array.isArray(item.subs)) return out;
+          item.subs.forEach(function (sub) {
+            var raw = sub.operationalObjectives;
+            var list = Array.isArray(raw) ? raw : sub.operationalObjective ? [sub.operationalObjective] : [];
+            list.forEach(function (oo) {
+              out.push(oo);
+            });
+          });
+          return out;
+        }
+
+        function fillTargetStatusBar(barEl, counts) {
+          var b = counts.below;
+          var o = counts.on_target;
+          var a = counts.above;
+          var total = b + o + a;
+          barEl.innerHTML = "";
+          if (total === 0) {
+            barEl.className =
+              "mt-3 flex h-2 items-center justify-center rounded-full bg-slate-100 text-[9px] font-medium text-slate-400 ring-1 ring-slate-200/70";
+            barEl.textContent = "No objectives";
+            return;
+          }
+          barEl.className = "mt-3 flex h-2 w-full min-w-0 overflow-hidden rounded-full ring-1 ring-slate-200/70";
+          if (b > 0) {
+            var s1 = document.createElement("div");
+            s1.className = "bg-rose-400";
+            s1.style.flex = b + " 1 0%";
+            s1.style.minWidth = "0";
+            s1.title = "Didn't reach target: " + b;
+            barEl.appendChild(s1);
+          }
+          if (o > 0) {
+            var s2 = document.createElement("div");
+            s2.className = "bg-emerald-500";
+            s2.style.flex = o + " 1 0%";
+            s2.style.minWidth = "0";
+            s2.title = "Reached target: " + o;
+            barEl.appendChild(s2);
+          }
+          if (a > 0) {
+            var s3 = document.createElement("div");
+            s3.className = "bg-sky-500";
+            s3.style.flex = a + " 1 0%";
+            s3.style.minWidth = "0";
+            s3.title = "Above target: " + a;
+            barEl.appendChild(s3);
+          }
+        }
+
+        function updateCatalystsGlance(catalystKey) {
+          var list = flattenObjectivesForCatalyst(catalystKey);
+          var n = list.length;
+          var cnt = { below: 0, on_target: 0, above: 0 };
+          list.forEach(function (oo) {
+            cnt[bucketTargetValueStatus(oo)] += 1;
+          });
+          var elN = document.getElementById("catalysts-glance-obj-count");
+          if (elN) {
+            elN.textContent = String(n);
+          }
+          var bar = document.getElementById("catalysts-glance-obj-status-bar");
+          var leg = document.getElementById("catalysts-glance-obj-status-legend");
+          var cap = document.getElementById("catalysts-glance-obj-status-caption");
+          if (bar) {
+            fillTargetStatusBar(bar, cnt);
+          }
+          if (leg) {
+            leg.innerHTML = "";
+            leg.appendChild(mixLegendItem("bg-rose-400", "Below target", cnt.below));
+            leg.appendChild(mixLegendItem("bg-emerald-500", "On target", cnt.on_target));
+            leg.appendChild(mixLegendItem("bg-sky-500", "Above target", cnt.above));
+          }
+          if (cap) {
+            cap.textContent =
+              n > 0
+                ? "Versus declared target value for each objective in this perspective."
+                : "No operational objectives in this perspective yet.";
+          }
+        }
+
+        function renderSingleObjectiveCard(oo, index, sub, catalystFullTitle) {
+          var subLabel = sub && sub.label;
+          var article = document.createElement("article");
+          article.className =
+            "group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-soft ring-1 ring-slate-200/40 transition duration-300 hover:border-orange-200/60 hover:shadow-lift sm:p-5";
+
+          var inner = document.createElement("div");
+          inner.className = "relative";
+
+          var head = document.createElement("header");
+          head.className = "mb-4 flex items-start justify-between gap-3 border-b border-slate-100 pb-4";
+          var headLeft = document.createElement("div");
+          headLeft.className = "flex min-w-0 flex-1 items-start gap-3";
+          var num = document.createElement("span");
+          num.className =
+            "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 text-sm font-bold text-white shadow-md shadow-orange-500/25";
+          num.textContent = String(index + 1);
+          num.setAttribute("aria-hidden", "true");
+          var headText = document.createElement("div");
+          headText.className = "min-w-0 flex-1 pt-0.5";
+          var objNumLabel = document.createElement("p");
+          objNumLabel.className = "text-[11px] font-bold text-slate-600";
+          objNumLabel.textContent = "Objective " + String(index + 1);
+          var h = document.createElement("h5");
+          h.className = "mt-0.5 line-clamp-2 text-sm font-bold text-slate-900 sm:text-base";
+          h.textContent = oo.objective || "—";
+          headText.appendChild(objNumLabel);
+          headText.appendChild(h);
+          headLeft.appendChild(num);
+          headLeft.appendChild(headText);
+          head.appendChild(headLeft);
+          head.appendChild(buildOoStatusPill(oo.objectiveStatus || defaultObjectiveTargetStatus(), true));
+          inner.appendChild(head);
+
+          var body = document.createElement("div");
+          body.className = "space-y-2.5 sm:space-y-3";
+          var reqRow = document.createElement("div");
+          reqRow.className = "flex flex-wrap items-center gap-2 sm:gap-3";
+          var reqLab = document.createElement("span");
+          reqLab.className = "text-[11px] font-bold uppercase tracking-wide text-slate-500";
+          reqLab.textContent = "Request status";
+          reqRow.appendChild(reqLab);
+          reqRow.appendChild(buildRequestStatusPill(oo.requestStatus));
+          body.appendChild(reqRow);
+          appendAchievementBlock(body, oo, true);
+          inner.appendChild(body);
+
+          var footer = document.createElement("div");
+          footer.className = "mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4";
+          var deleteBtn = document.createElement("button");
+          deleteBtn.type = "button";
+          deleteBtn.className =
+            "inline-flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50/80 px-4 py-2.5 text-sm font-semibold text-rose-800 shadow-sm transition hover:border-rose-300 hover:bg-rose-100/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/40 focus-visible:ring-offset-2 sm:w-auto";
+          deleteBtn.textContent = "Delete objective";
+          deleteBtn.setAttribute(
+            "aria-label",
+            "Delete objective " + String(index + 1) + (subLabel ? " (" + subLabel + ")" : "")
+          );
+          deleteBtn.addEventListener("click", function () {
+            if (!confirm("Remove this objective from this sub-section?")) return;
+            var list = sub && sub.operationalObjectives;
+            if (!Array.isArray(list) || index < 0 || index >= list.length) return;
+            list.splice(index, 1);
+            closeObjectiveModal();
+            refreshSubViews();
+          });
+          var detailsBtn = document.createElement("button");
+          detailsBtn.type = "button";
+          detailsBtn.className =
+            "inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/40 focus-visible:ring-offset-2 sm:w-auto";
+          detailsBtn.textContent = "View details";
+          detailsBtn.setAttribute(
+            "aria-label",
+            "View full details for objective " + String(index + 1) + (subLabel ? " (" + subLabel + ")" : "")
+          );
+          detailsBtn.addEventListener("click", function () {
+            populateObjectiveModal(oo, index, subLabel, catalystFullTitle);
+            openObjectiveModal();
+          });
+          var qs = new URLSearchParams();
+          if (subLabel) qs.set("sub", subLabel);
+          qs.set("obj", String(index + 1));
+          qs.set("perspective", catalystPerspectiveLabel(catalystFullTitle));
+          if (oo.objective) qs.set("objective", oo.objective);
+          qs.set("status", oo.objectiveStatus || defaultObjectiveTargetStatus());
+          var planBtn = document.createElement("a");
+          planBtn.href = "action-plan.html?" + qs.toString();
+          planBtn.className =
+            "inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-2.5 text-sm font-semibold text-white no-underline shadow-md shadow-orange-500/25 transition hover:from-orange-600 hover:to-orange-700 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 sm:w-auto";
+          var planLabel = document.createElement("span");
+          planLabel.textContent = "Action plan";
+          planBtn.appendChild(planLabel);
+          var planSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          planSvg.setAttribute("class", "h-4 w-4 shrink-0 opacity-95");
+          planSvg.setAttribute("fill", "none");
+          planSvg.setAttribute("viewBox", "0 0 24 24");
+          planSvg.setAttribute("stroke", "currentColor");
+          planSvg.setAttribute("stroke-width", "2");
+          var planPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          planPath.setAttribute("stroke-linecap", "round");
+          planPath.setAttribute("stroke-linejoin", "round");
+          planPath.setAttribute("d", "M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3");
+          planSvg.appendChild(planPath);
+          planBtn.appendChild(planSvg);
+          var planAria =
+            "Action plan for objective " +
+            String(index + 1) +
+            (subLabel ? " (" + subLabel + ")" : "") +
+            (oo.objective ? ": " + oo.objective : "");
+          planBtn.setAttribute("aria-label", planAria);
+          footer.appendChild(detailsBtn);
+          footer.appendChild(deleteBtn);
+          footer.appendChild(planBtn);
+          inner.appendChild(footer);
+
+          article.appendChild(inner);
+          return article;
+        }
+
+        function renderOperationalObjectives(container, sub, catalystFullTitle) {
+          container.innerHTML = "";
+          var raw = sub && sub.operationalObjectives;
+          var list = Array.isArray(raw) ? raw : null;
+          if (!list || !list.length) {
+            var legacy = sub && sub.operationalObjective;
+            if (legacy) list = [legacy];
+          }
+          if (!list || !list.length) {
+            var empty = document.createElement("p");
+            empty.className =
+              "rounded-xl border border-dashed border-slate-200 bg-slate-50/80 px-4 py-8 text-center text-sm text-slate-500";
+            empty.textContent = "No operational objectives are linked to this sub-section.";
+            container.appendChild(empty);
+            return;
+          }
+          var ul = document.createElement("ul");
+          ul.className = "flex flex-col gap-5 sm:gap-6";
+          list.forEach(function (oo, i) {
+            var li = document.createElement("li");
+            li.className = "list-none";
+            li.appendChild(renderSingleObjectiveCard(oo, i, sub, catalystFullTitle));
+            ul.appendChild(li);
+          });
+          container.appendChild(ul);
+        }
+
+        function applySubMenu(key) {
+          var item = data[key];
+          subSelect.replaceWith(subSelect.cloneNode(true));
+          subSelect = document.getElementById("catalyst-sub");
+          if (!item.subs || !item.subs.length) {
+            subWrap.classList.add("hidden");
+            ooWrap.classList.add("hidden");
+            ooDetailEl.innerHTML = "";
+            renderPlainDetail(detailEl, item.body);
+            return;
+          }
+          subWrap.classList.remove("hidden");
+          ooWrap.classList.remove("hidden");
+          item.subs.forEach(function (s, i) {
+            var opt = document.createElement("option");
+            opt.value = String(i);
+            opt.textContent = s.label;
+            subSelect.appendChild(opt);
+          });
+          function applySubIndex() {
+            var idx = parseInt(subSelect.value, 10);
+            currentSubIndex = !isNaN(idx) ? idx : 0;
+            var sub = !isNaN(idx) ? item.subs[idx] : null;
+            if (sub) {
+              renderStructuredDetail(detailEl, sub);
+              renderOperationalObjectives(ooDetailEl, sub, item.title);
+            }
+          }
+          subSelect.addEventListener("change", applySubIndex);
+          subSelect.value = "0";
+          applySubIndex();
+        }
+
+        function setActive(key) {
+          var item = data[key];
+          if (!item) return;
+          currentCatalystKey = key;
+          titleEl.textContent = item.title;
+          tabs.forEach(function (btn) {
+            var isOn = btn.getAttribute("data-key") === key;
+            btn.setAttribute("aria-selected", isOn ? "true" : "false");
+            btn.className = tabBase + (isOn ? active : inactive);
+            if (isOn) panel.setAttribute("aria-labelledby", btn.id);
+          });
+          updateCatalystsGlance(key);
+          applySubMenu(key);
+        }
+
+        tabs.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setActive(btn.getAttribute("data-key"));
+          });
+        });
+        if (objectiveModal) {
+          var backdrop = objectiveModal.querySelector("[data-objective-modal-backdrop]");
+          var closeBtn = objectiveModal.querySelector("[data-objective-modal-close]");
+          if (backdrop) backdrop.addEventListener("click", closeObjectiveModal);
+          if (closeBtn) closeBtn.addEventListener("click", closeObjectiveModal);
+        }
+        if (achievementEditModal) {
+          var achBackdrop = achievementEditModal.querySelector("[data-achievement-modal-backdrop]");
+          var achClose = achievementEditModal.querySelector("[data-achievement-modal-close]");
+          if (achBackdrop) achBackdrop.addEventListener("click", closeAchievementEditModal);
+          if (achClose) achClose.addEventListener("click", closeAchievementEditModal);
+          var achCancel = document.getElementById("achievement-edit-cancel");
+          if (achCancel) achCancel.addEventListener("click", closeAchievementEditModal);
+        }
+        if (achievementEditForm) {
+          achievementEditForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (!achievementEditOwner) return;
+            if (!achievementEditOwner.achievement) achievementEditOwner.achievement = {};
+            achievementYears.forEach(function (y) {
+              var inp = achievementEditForm.querySelector('[name="y' + y + '"]');
+              if (inp) {
+                var t = inp.value.trim();
+                achievementEditOwner.achievement[y] = t !== "" ? t : "—";
+              }
+            });
+            closeAchievementEditModal();
+            refreshSubViews();
+            if (
+              objectiveModalCtx &&
+              objectiveModal &&
+              !objectiveModal.classList.contains("hidden")
+            ) {
+              populateObjectiveModal(
+                objectiveModalCtx.oo,
+                objectiveModalCtx.index,
+                objectiveModalCtx.subLabel,
+                objectiveModalCtx.catalystFullTitle
+              );
+            }
+          });
+        }
+        var addObjBtn = document.getElementById("add-objective-btn");
+        if (addObjBtn) {
+          addObjBtn.addEventListener("click", function () {
+            var sub = getCurrentSub();
+            if (!sub) return;
+            if (!Array.isArray(sub.operationalObjectives)) sub.operationalObjectives = [];
+            sub.operationalObjectives.push({
+              regulatoryEntity: "",
+              objective: "New operational objective",
+              objectiveExecutionIndicator: "",
+              executionIndicatorDescription: "",
+              indicatorOwnerWithinEntity: "",
+              targetValue: "",
+              achievement: { "2023": "—", "2024": "—", "2025": "—", "2026": "—" },
+              objectiveStatus: defaultObjectiveTargetStatus(),
+              requestStatus: "Pending review",
+            });
+            refreshSubViews();
+          });
+        }
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Escape") return;
+          if (achievementEditModal && !achievementEditModal.classList.contains("hidden")) {
+            closeAchievementEditModal();
+            return;
+          }
+          if (objectiveModal && !objectiveModal.classList.contains("hidden")) {
+            closeObjectiveModal();
+          }
+        });
+        setActive("c1");
+      })();
+    </script>
+  </body>
+</html>

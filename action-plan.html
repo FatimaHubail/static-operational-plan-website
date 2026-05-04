@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Action plan — Operational Plan" />
+    <title>Action plan — Operational Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { sidebar: "#1a1f36" },
+            fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"] },
+            boxShadow: {
+              soft: "0 8px 30px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.03)",
+              lift: "0 12px 40px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-full bg-slate-100 font-sans text-slate-900 antialiased">
+    <div class="flex min-h-screen">
+      <aside class="flex w-[72px] shrink-0 flex-col items-center bg-sidebar py-6 sm:w-20" aria-label="Main navigation">
+        <nav class="flex flex-1 flex-col items-center gap-3">
+          <a
+            href="dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Home"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+              />
+            </svg>
+          </a>
+          <a
+            href="notifications.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Notifications"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"
+              />
+            </svg>
+          </a>
+          <a
+            href="calender.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Calendar"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5a2.25 2.25 0 002.25-2.25m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5a2.25 2.25 0 012.25 2.25v7.5"
+              />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Projects"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2l2.8 2.8M5.6 18.4l2.8-2.8m7.2-7.2l2.8-2.8"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Analytics"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"
+              />
+            </svg>
+          </button>
+          <a
+            href="auditor/auditor-dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Auditor workspace"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664v.75h-4.5M4.5 15.75v-2.25m0 0h15m-15 0H3m9.75 0H9m9.75 0H15"
+              />
+            </svg>
+          </a>
+          <a
+            href="submission-status.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="My submissions"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12h3.75M9 15h3.75M9 18.75h3.75m4.5-13.5V9M15 9v.75M15 12.75h3.75M15 15h3.75M15 17.25H9M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"
+              />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="mt-1 flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Add"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </button>
+        </nav>
+        <div class="mt-auto flex flex-col items-center gap-3 border-t border-white/10 pt-6">
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Settings"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.37.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"
+              />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Log out"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"
+              />
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <div
+        class="min-w-0 flex-1 overflow-x-hidden bg-gradient-to-b from-slate-100 via-gray-50 to-orange-50/25 p-4 sm:p-6 lg:p-8"
+      >
+        <header class="mb-8 w-full min-w-0">
+          <nav
+            aria-label="Breadcrumb"
+            class="inline-flex flex-wrap items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur-sm sm:text-sm"
+          >
+            <a href="dashboard.html" class="text-orange-600 transition hover:text-orange-700">Dashboard</a>
+            <span class="text-slate-300" aria-hidden="true">/</span>
+            <a href="catalysts.html" class="text-orange-600 transition hover:text-orange-700">Catalysts</a>
+            <span class="text-slate-300" aria-hidden="true">/</span>
+            <span class="text-slate-800">Action plan</span>
+          </nav>
+          <p class="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Execution</p>
+          <p class="mt-1 text-sm text-slate-600">Track actions, task ownership, resources, and delivery dates.</p>
+        </header>
+
+        <section
+          class="mb-8 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-lift ring-1 ring-slate-200/40"
+          aria-labelledby="action-plan-glance-heading"
+        >
+          <div
+            class="relative flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 px-5 py-4 sm:px-6"
+          >
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.06\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-90"
+              aria-hidden="true"
+            ></div>
+            <div class="relative">
+              <h2 id="action-plan-glance-heading" class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/80">
+                Summary
+              </h2>
+              <p class="mt-1 text-sm font-semibold text-white">Objective execution · weighted actions &amp; tasks</p>
+            </div>
+            <div id="ap-glance-chips" class="relative flex flex-wrap gap-2">
+              <span
+                id="ap-glance-chip-actions"
+                class="rounded-md bg-black/20 px-2.5 py-1 text-xs font-bold tabular-nums text-white"
+              ></span>
+              <span
+                id="ap-glance-chip-tasks"
+                class="rounded-md bg-black/20 px-2.5 py-1 text-xs font-bold tabular-nums text-white"
+              ></span>
+            </div>
+          </div>
+          <div
+            class="grid divide-y divide-slate-100 bg-slate-50/50 sm:grid-cols-2 xl:grid-cols-4 xl:divide-x xl:divide-y-0"
+          >
+            <div class="p-5 sm:p-6 xl:col-span-2" role="group" aria-label="Task status">
+              <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Task status</p>
+              <div id="ap-glance-status-bar" class="mt-3 flex h-2 overflow-hidden rounded-full ring-1 ring-slate-200/70"></div>
+              <div id="ap-glance-status-detail" class="mt-4 space-y-4"></div>
+            </div>
+            <div class="p-5 sm:p-6" role="group" aria-label="Total achievement">
+              <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Total achievement</p>
+              <p id="ap-glance-achievement-value" class="mt-2 text-4xl font-bold tabular-nums text-emerald-700">—</p>
+              <div class="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
+                <div
+                  id="ap-glance-achievement-fill"
+                  class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 transition-all"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <div id="ap-glance-achievement-detail" class="mt-4 min-w-0"></div>
+            </div>
+            <div class="p-5 sm:p-6" role="group" aria-label="Schedule">
+              <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">About to start</p>
+              <p id="ap-glance-milestone-date" class="mt-2 text-2xl font-bold tabular-nums text-slate-900">—</p>
+              <div id="ap-glance-milestone-name" class="mt-1.5 space-y-1"></div>
+              <p id="ap-glance-milestone-caption" class="mt-1 text-xs text-slate-600"></p>
+              <p class="mt-3 text-[10px] font-bold uppercase tracking-wide text-slate-500">About to end</p>
+              <div id="ap-glance-about-to-end" class="mt-1 space-y-1.5"></div>
+              <p id="ap-glance-risk" class="mt-3 font-mono text-[11px] font-semibold text-amber-800"></p>
+            </div>
+            <div
+              class="border-t border-slate-100 bg-gradient-to-b from-white to-slate-50/40 px-4 py-3 sm:px-5 sm:py-4 sm:col-span-2 xl:col-span-4 xl:border-t xl:border-slate-100"
+              role="group"
+              aria-label="Action weight distribution"
+            >
+              <div class="flex flex-wrap items-end justify-between gap-1.5">
+                <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Action weight balance</p>
+                <p id="ap-glance-weight-sum" class="text-[11px] font-medium tabular-nums text-slate-500"></p>
+              </div>
+              <div
+                id="ap-glance-weight-bar"
+                class="mt-2 flex h-2 w-full min-w-0 overflow-hidden rounded-full bg-slate-200/90 shadow-inner ring-1 ring-slate-200/80"
+                role="img"
+                aria-hidden="true"
+              ></div>
+              <div id="ap-glance-weight-legend" class="mt-2 grid gap-2 sm:grid-cols-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="w-full min-w-0">
+          <div
+            class="relative overflow-hidden rounded-3xl bg-white shadow-lift ring-1 ring-slate-200/60"
+            aria-labelledby="ap-heading"
+          >
+            <div
+              class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-orange-300/15 blur-3xl"
+              aria-hidden="true"
+            ></div>
+            <div
+              class="pointer-events-none absolute -bottom-32 -left-20 h-56 w-56 rounded-full bg-amber-200/20 blur-3xl"
+              aria-hidden="true"
+            ></div>
+            <div
+              class="relative border-b border-slate-100 bg-gradient-to-r from-slate-50/95 via-white to-orange-50/30 px-6 py-8 sm:px-10 sm:py-10"
+            >
+              <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
+                <div class="flex min-w-0 flex-1 gap-4 sm:gap-5">
+                  <div
+                    class="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 text-white shadow-lg shadow-orange-500/30 sm:flex"
+                    aria-hidden="true"
+                  >
+                    <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664v.75h-4.5M4.5 15.75v-2.25m0 0h15m-15 0H3m9.75 0H9m9.75 0H15"
+                      />
+                    </svg>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-orange-800/60">
+                      Operational objective
+                    </p>
+                    <h1
+                      id="ap-heading"
+                      class="mt-1.5 text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl lg:text-[1.85rem] lg:leading-snug"
+                    >
+                      C1.1: Institutional direction Objective 1
+                    </h1>
+                    <p
+                      id="ap-lead"
+                      class="mt-3 max-w-3xl border-l-2 border-orange-300/80 pl-4 text-base leading-relaxed text-slate-600 sm:text-lg"
+                    >
+                      Align institutional KPIs with national quality benchmarks
+                    </p>
+                  </div>
+                </div>
+                <div class="shrink-0 lg:pt-8">
+                  <p class="mb-2 text-[10px] font-bold uppercase tracking-wide text-slate-400 lg:text-right">
+                    Objective status
+                  </p>
+                  <button
+                    type="button"
+                    disabled
+                    id="ap-status"
+                    class="inline-flex cursor-not-allowed items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold shadow-sm select-none transition disabled:opacity-100"
+                    aria-label="Objective status"
+                  >
+                    <span
+                      id="ap-status-dot"
+                      class="h-2 w-2 shrink-0 rounded-full shadow-sm ring-2"
+                      aria-hidden="true"
+                    ></span>
+                    <span id="ap-status-label">In progress</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="relative bg-gradient-to-b from-slate-50/40 to-white px-6 py-8 sm:px-10 sm:py-10">
+                <div
+                  class="mb-8 flex flex-col gap-4 rounded-2xl border border-slate-200/60 bg-white/90 p-5 shadow-sm ring-1 ring-slate-100/80 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+                >
+                <div class="flex min-w-0 flex-1 items-start gap-4">
+                  <span
+                    class="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white shadow-md"
+                    aria-hidden="true"
+                  >
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
+                      />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <h2 class="text-lg font-bold text-slate-900 sm:text-xl">Actions &amp; tasks</h2>
+                    <p class="mt-1 max-w-xl text-sm leading-relaxed text-slate-500">
+                      Actions group related work. Each task captures resources, dates, KPIs, and contribution to the
+                      action.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
+                  <button
+                    type="button"
+                    id="ap-add-action-btn"
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-orange-200 bg-orange-50/90 px-4 py-2.5 text-sm font-semibold text-orange-800 shadow-sm transition hover:border-orange-300 hover:bg-orange-100/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/45 focus-visible:ring-offset-2 sm:w-auto"
+                  >
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    Add action
+                  </button>
+                  <div
+                    id="ap-actions-meta"
+                    class="rounded-xl bg-slate-100/90 px-4 py-2.5 text-center text-sm font-semibold text-slate-700 ring-1 ring-slate-200/60 sm:text-left"
+                  >
+                    —
+                  </div>
+                </div>
+              </div>
+              <div id="ap-actions-root" class="grid grid-cols-1 gap-6 sm:gap-8"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="task-detail-modal"
+      class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="task-detail-modal-title"
+    >
+      <button
+        type="button"
+        class="absolute inset-0 bg-slate-900/50 backdrop-blur-[2px] transition hover:bg-slate-900/55"
+        aria-label="Close task details"
+        data-task-modal-backdrop
+      ></button>
+      <div
+        class="relative z-10 flex max-h-[min(90vh,42rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-lift ring-1 ring-slate-200/80"
+      >
+        <div class="flex shrink-0 items-start justify-between gap-3 border-b border-slate-100 bg-gradient-to-r from-slate-50/90 to-white px-5 py-4 sm:px-6">
+          <h2 id="task-detail-modal-title" class="text-base font-bold text-slate-900 sm:text-lg">Task details</h2>
+          <button
+            type="button"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/40"
+            aria-label="Close"
+            data-task-modal-close
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="task-detail-modal-body" class="min-h-0 flex-1 overflow-y-auto px-5 py-4 sm:px-6 sm:py-5"></div>
+        <div
+          id="task-detail-modal-footer"
+          class="hidden shrink-0 border-t border-slate-100 bg-slate-50/80 px-5 py-3 sm:px-6"
+        ></div>
+      </div>
+    </div>
+
+    <div
+      id="action-edit-modal"
+      class="fixed inset-0 z-[105] hidden items-center justify-center p-4 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="action-edit-modal-title"
+    >
+      <button
+        type="button"
+        class="absolute inset-0 bg-slate-900/50 backdrop-blur-[2px] transition hover:bg-slate-900/55"
+        aria-label="Close action editor"
+        data-action-edit-backdrop
+      ></button>
+      <div
+        class="relative z-10 w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-lift ring-1 ring-slate-200/80"
+      >
+        <div
+          class="flex items-start justify-between gap-3 border-b border-slate-100 bg-gradient-to-r from-slate-50/90 to-white px-5 py-4 sm:px-6"
+        >
+          <h2 id="action-edit-modal-title" class="text-base font-bold text-slate-900">Edit action</h2>
+          <button
+            type="button"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/40"
+            aria-label="Close"
+            data-action-edit-close
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <form id="action-edit-form" class="space-y-3 px-5 py-4 sm:px-6 sm:py-5">
+          <label class="block">
+            <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Action title</span>
+            <input
+              type="text"
+              name="actionTitle"
+              required
+              class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400/25"
+            />
+          </label>
+          <label class="block">
+            <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Total weight</span>
+            <input
+              type="text"
+              name="totalWeight"
+              placeholder="e.g. 50%"
+              class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400/25"
+            />
+          </label>
+          <label class="block">
+            <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500"
+              >Total achievement (optional)</span
+            >
+            <input
+              type="text"
+              name="totalAchievement"
+              placeholder="Leave blank to calculate from tasks"
+              class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400/25"
+            />
+          </label>
+          <div class="flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+            <button
+              type="submit"
+              class="inline-flex flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-orange-500/25 transition hover:from-orange-600 hover:to-orange-700 sm:flex-none sm:px-6"
+            >
+              Save
+            </button>
+            <button
+              type="button"
+              id="action-edit-cancel"
+              class="inline-flex flex-1 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50 sm:flex-none"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var sub = params.get("sub") || "C1.1";
+        var perspective = params.get("perspective") || "Institutional direction";
+        var obj = params.get("obj") || "1";
+        var objective =
+          params.get("objective") ||
+          "Align institutional KPIs with national quality benchmarks";
+        var status = params.get("status") || "In progress";
+
+        var headingEl = document.getElementById("ap-heading");
+        var leadEl = document.getElementById("ap-lead");
+        var statusLabelEl = document.getElementById("ap-status-label");
+        var statusBtn = document.getElementById("ap-status");
+        var actionsRoot = document.getElementById("ap-actions-root");
+        var taskModal = document.getElementById("task-detail-modal");
+        var taskModalBody = document.getElementById("task-detail-modal-body");
+        var taskModalTitle = document.getElementById("task-detail-modal-title");
+        var taskModalFooter = document.getElementById("task-detail-modal-footer");
+        var actionEditModal = document.getElementById("action-edit-modal");
+        var actionEditForm = document.getElementById("action-edit-form");
+        var taskModalCtx = null;
+        var actionEditCtx = null;
+
+        function newTaskTemplate() {
+          return {
+            name: "New task",
+            weight: "0%",
+            mainEntity: "",
+            supportingEntities: "",
+            humanResources: "",
+            financialResources: "",
+            startDate: "",
+            expectedEndDate: "",
+            performanceIndicators: "",
+            targetValue: "",
+            actualValueAchieved: "",
+            achievementPercentage: "",
+            actionContributionPercentage: "",
+            status: "Not started",
+            requestStatus: "Pending review",
+            notes: "",
+          };
+        }
+
+        headingEl.textContent = sub + ": " + perspective + " Objective " + obj;
+        leadEl.textContent = objective;
+        statusLabelEl.textContent = status;
+        statusBtn.setAttribute("aria-label", "Objective status: " + status);
+
+        function formatDate(iso) {
+          if (!iso || typeof iso !== "string") return iso != null && iso !== "" ? String(iso) : "—";
+          var m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+          if (!m) return iso;
+          var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+          if (isNaN(d.getTime())) return iso;
+          return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+        }
+
+        function normalizeStatus(s) {
+          return (s || "").toLowerCase();
+        }
+
+        function taskStatusPillClass(status) {
+          var t = normalizeStatus(status);
+          if (t.indexOf("not start") >= 0) {
+            return "bg-slate-100 text-slate-800 ring-1 ring-slate-200/80";
+          }
+          if (t.indexOf("complete") >= 0) {
+            return "bg-emerald-100 text-emerald-900 ring-1 ring-emerald-200/80";
+          }
+          return "bg-amber-100 text-amber-900 ring-1 ring-amber-200/70";
+        }
+
+        function applyObjectiveStatusButton(s) {
+          var t = normalizeStatus(s);
+          var btn = document.getElementById("ap-status");
+          var dot = document.getElementById("ap-status-dot");
+          var base =
+            "inline-flex cursor-not-allowed items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold shadow-sm select-none transition disabled:opacity-100 ";
+          if (t.indexOf("not start") >= 0) {
+            btn.className =
+              base +
+              "border-slate-200 bg-gradient-to-b from-slate-50 to-slate-100/90 text-slate-800 ring-1 ring-slate-200/80";
+            dot.className = "h-2 w-2 shrink-0 rounded-full bg-slate-400 shadow-sm ring-2 ring-slate-200/80";
+          } else if (t.indexOf("complete") >= 0) {
+            btn.className =
+              base +
+              "border-emerald-200 bg-gradient-to-b from-emerald-50 to-emerald-100/80 text-emerald-900 ring-1 ring-emerald-100/80";
+            dot.className = "h-2 w-2 shrink-0 rounded-full bg-emerald-500 shadow-sm ring-2 ring-emerald-200/80";
+          } else {
+            btn.className =
+              base +
+              "border-amber-200/90 bg-gradient-to-b from-amber-50 to-amber-100/80 text-amber-900 ring-1 ring-amber-100/60";
+            dot.className = "h-2 w-2 shrink-0 rounded-full bg-amber-500 shadow-sm ring-2 ring-amber-200/80";
+          }
+        }
+
+        applyObjectiveStatusButton(status);
+
+        function sumTaskWeightsPercent(tasks) {
+          if (!tasks || !tasks.length) return null;
+          var sum = 0;
+          var n = 0;
+          tasks.forEach(function (t) {
+            var m = (t.weight || "").match(/(\d+(?:\.\d+)?)/);
+            if (m) {
+              sum += parseFloat(m[1], 10);
+              n += 1;
+            }
+          });
+          if (n === 0) return null;
+          var rounded = Math.round(sum * 10) / 10;
+          return (rounded % 1 === 0 ? String(Math.round(rounded)) : String(rounded)) + "%";
+        }
+
+        function aggregateActionAchievementPercent(tasks) {
+          if (!tasks || !tasks.length) return null;
+          var weightedSum = 0;
+          var weightSum = 0;
+          var achievements = [];
+          tasks.forEach(function (t) {
+            var wm = (t.weight || "").match(/(\d+(?:\.\d+)?)/);
+            var am = (t.achievementPercentage || "").match(/(\d+(?:\.\d+)?)/);
+            var w = wm ? parseFloat(wm[1], 10) : 0;
+            var a = am ? parseFloat(am[1], 10) : NaN;
+            if (!isNaN(a)) {
+              achievements.push(a);
+              if (w > 0) {
+                weightedSum += w * a;
+                weightSum += w;
+              }
+            }
+          });
+          var v;
+          if (weightSum > 0) {
+            v = Math.round((weightedSum / weightSum) * 10) / 10;
+          } else if (achievements.length) {
+            var sum = achievements.reduce(function (s, x) {
+              return s + x;
+            }, 0);
+            v = Math.round((sum / achievements.length) * 10) / 10;
+          } else {
+            return null;
+          }
+          return (v % 1 === 0 ? String(Math.round(v)) : String(v)) + "%";
+        }
+
+        var actionsData = [
+          {
+            title: "Faculty KPI mapping and sign-off",
+            totalWeight: "50%",
+            tasks: [
+              {
+                name: "Faculty workshop series",
+                weight: "35%",
+                mainEntity: "Office of Strategy & Planning",
+                supportingEntities: "Academic Affairs · Deans Council · IT Analytics",
+                humanResources: "2.0 FTE planners\n4 × faculty facilitators @ 0.2 FTE",
+                financialResources: "USD 18,000\n(venues, materials, facilitation)",
+                startDate: "2025-02-01",
+                expectedEndDate: "2025-05-30",
+                performanceIndicators:
+                  "• % faculties with approved KPI map\n• Workshop attendance rate vs target",
+                targetValue: "100% faculties mapped\n≥ 90% session attendance",
+                actualValueAchieved: "75% faculties (6/8)\n87% attendance",
+                achievementPercentage: "82%",
+                actionContributionPercentage: "40%",
+                status: "In progress",
+                requestStatus: "Accepted",
+                notes:
+                  "Two faculties moved to Q3.\nDriver: overlapping external accreditation visit window.",
+              },
+              {
+                name: "Template consolidation",
+                weight: "15%",
+                mainEntity: "Quality Assurance Office",
+                supportingEntities: "Strategy & Planning",
+                humanResources: "1 instructional designer\n1 data analyst",
+                financialResources: "USD 4,500",
+                startDate: "2025-03-01",
+                expectedEndDate: "2025-04-15",
+                performanceIndicators: "• Master template version\n• Controlled document register",
+                targetValue: "Template v2.0 published",
+                actualValueAchieved: "v1.9 in pilot (3 units)",
+                achievementPercentage: "70%",
+                actionContributionPercentage: "20%",
+                status: "Not started",
+                requestStatus: "Accepted",
+                notes: "Legal review added ~3 weeks to freeze date.\nNew target: publish after sign-off.",
+              },
+            ],
+          },
+          {
+            title: "National benchmark dashboard",
+            totalWeight: "50%",
+            tasks: [
+              {
+                name: "Indicator definitions workshop",
+                weight: "50%",
+                mainEntity: "Institutional Research",
+                supportingEntities: "Ministry liaison · External QA consultant",
+                humanResources: "3 analysts\n1 project manager (0.5 FTE)",
+                financialResources: "USD 22,000\n(consultancy + UAT cycles)",
+                startDate: "2025-01-15",
+                expectedEndDate: "2025-08-31",
+                performanceIndicators:
+                  "• Indicator definitions signed\n• Dashboard UAT pass rate",
+                targetValue: "12 definitions signed\nUAT ≥ 95%",
+                actualValueAchieved: "9 definitions signed\nUAT 91%",
+                achievementPercentage: "76%",
+                actionContributionPercentage: "40%",
+                status: "Completed",
+                requestStatus: "Pending review",
+                notes:
+                  "Pending: ministry feedback on 3 composite indicators.\nWorkshop 4 rescheduled once comments return.",
+              },
+            ],
+          },
+        ];
+
+        function parseISODate(iso) {
+          if (!iso || typeof iso !== "string") return null;
+          var m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+          if (!m) return null;
+          var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+          return isNaN(d.getTime()) ? null : d;
+        }
+
+        function taskBucket(status) {
+          var t = normalizeStatus(status);
+          if (t.indexOf("not start") >= 0) return "not_started";
+          if (t.indexOf("complete") >= 0) return "completed";
+          return "in_progress";
+        }
+
+        function computeObjectiveAchievementPercent(actions) {
+          var totalW = 0;
+          var sum = 0;
+          actions.forEach(function (action) {
+            var wm = (action.totalWeight || "").match(/(\d+(?:\.\d+)?)/);
+            var aw = wm ? parseFloat(wm[1], 10) : 0;
+            var achStr = aggregateActionAchievementPercent(action.tasks || []);
+            if (aw <= 0 || !achStr) return;
+            var am = achStr.match(/(\d+(?:\.\d+)?)/);
+            if (!am) return;
+            sum += aw * parseFloat(am[1], 10);
+            totalW += aw;
+          });
+          if (totalW <= 0) return null;
+          var v = Math.round((sum / totalW) * 10) / 10;
+          return v;
+        }
+
+        function flattenTasksFromActions(actions) {
+          var list = [];
+          actions.forEach(function (action) {
+            (action.tasks || []).forEach(function (t) {
+              list.push(t);
+            });
+          });
+          return list;
+        }
+
+        function updateGlanceSummary() {
+          var actions = actionsData || [];
+          var tasks = flattenTasksFromActions(actions);
+          var totalTasks = tasks.length;
+
+          var chipA = document.getElementById("ap-glance-chip-actions");
+          var chipT = document.getElementById("ap-glance-chip-tasks");
+          if (chipA) {
+            chipA.textContent = actions.length === 1 ? "1 action" : actions.length + " actions";
+          }
+          if (chipT) {
+            chipT.textContent = totalTasks === 1 ? "1 task" : totalTasks + " tasks";
+          }
+
+          var buckets = {
+            in_progress: { label: "In progress", color: "bg-amber-400", tasks: [] },
+            completed: { label: "Completed", color: "bg-emerald-500", tasks: [] },
+            not_started: { label: "Not started", color: "bg-slate-300", tasks: [] },
+          };
+          var order = ["in_progress", "completed", "not_started"];
+          tasks.forEach(function (t) {
+            var b = taskBucket(t.status);
+            if (buckets[b]) {
+              buckets[b].tasks.push(t.name || "Untitled task");
+            }
+          });
+
+          var barEl = document.getElementById("ap-glance-status-bar");
+          var detailEl = document.getElementById("ap-glance-status-detail");
+          if (barEl) {
+            barEl.innerHTML = "";
+            if (totalTasks === 0) {
+              barEl.className =
+                "mt-3 flex h-6 min-h-[1.5rem] items-center justify-center rounded-full bg-slate-100 text-[11px] text-slate-500 ring-1 ring-slate-200/80";
+              barEl.textContent = "No tasks";
+            } else {
+              barEl.className = "mt-3 flex h-2 overflow-hidden rounded-full ring-1 ring-slate-200/70";
+              order.forEach(function (key) {
+                var n = buckets[key].tasks.length;
+                if (n === 0) return;
+                var seg = document.createElement("div");
+                seg.className = buckets[key].color;
+                seg.style.width = (n / totalTasks) * 100 + "%";
+                seg.title = buckets[key].label + ": " + n;
+                barEl.appendChild(seg);
+              });
+            }
+          }
+          if (detailEl) {
+            detailEl.innerHTML = "";
+            if (totalTasks === 0) {
+              var empty = document.createElement("p");
+              empty.className = "mt-2 text-[11px] text-slate-500";
+              empty.textContent = "No tasks in this objective.";
+              detailEl.appendChild(empty);
+            } else {
+              order.forEach(function (key) {
+                var info = buckets[key];
+                if (!info.tasks.length) return;
+                var block = document.createElement("div");
+                var head = document.createElement("p");
+                head.className = "flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-700";
+                var dot = document.createElement("span");
+                dot.className =
+                  "h-2 w-2 shrink-0 rounded-sm " +
+                  (key === "in_progress" ? "bg-amber-400" : key === "completed" ? "bg-emerald-500" : "bg-slate-300");
+                head.appendChild(dot);
+                head.appendChild(document.createTextNode(" " + info.label + " "));
+                var countSpan = document.createElement("span");
+                countSpan.className = "font-normal text-slate-500";
+                countSpan.textContent = "(" + String(info.tasks.length) + ")";
+                head.appendChild(countSpan);
+                block.appendChild(head);
+                var ul = document.createElement("ul");
+                ul.className = "mt-1.5 list-none space-y-1 pl-4 text-[11px] leading-snug text-slate-600";
+                info.tasks.forEach(function (name) {
+                  var li = document.createElement("li");
+                  li.textContent = "· " + name;
+                  ul.appendChild(li);
+                });
+                block.appendChild(ul);
+                detailEl.appendChild(block);
+              });
+            }
+          }
+
+          var achVal = document.getElementById("ap-glance-achievement-value");
+          var achDet = document.getElementById("ap-glance-achievement-detail");
+          var achFill = document.getElementById("ap-glance-achievement-fill");
+          var objAch = computeObjectiveAchievementPercent(actions);
+          if (achVal) {
+            achVal.textContent = objAch != null ? String(objAch) + "%" : "—";
+          }
+          if (achDet) {
+            achDet.innerHTML = "";
+            if (objAch == null) {
+              var emptyAch = document.createElement("p");
+              emptyAch.className = "text-xs text-slate-500";
+              emptyAch.textContent = "—";
+              achDet.appendChild(emptyAch);
+            } else {
+              var achColors = ["#059669", "#0d9488", "#047857", "#0369a1"];
+              var wrap = document.createElement("div");
+              wrap.className = "space-y-2.5";
+              actions.forEach(function (action, idx) {
+                var achStr = aggregateActionAchievementPercent(action.tasks || []);
+                var achM = achStr && achStr.match(/(\d+(?:\.\d+)?)/);
+                var achNum = achM ? parseFloat(achM[1], 10) : null;
+                var card = document.createElement("div");
+                card.className =
+                  "rounded-xl border border-emerald-100/90 bg-gradient-to-br from-emerald-50/50 to-white p-2.5 ring-1 ring-emerald-100/40";
+                var top = document.createElement("div");
+                top.className = "flex flex-wrap items-start justify-between gap-1.5 gap-y-0";
+                var left = document.createElement("div");
+                left.className = "min-w-0 flex-1";
+                var lab = document.createElement("p");
+                lab.className = "text-[10px] font-bold uppercase tracking-wide text-emerald-800/70";
+                lab.textContent = "Action " + String(idx + 1);
+                var tit = document.createElement("p");
+                tit.className = "mt-0.5 line-clamp-2 text-[11px] font-semibold leading-snug text-slate-800";
+                tit.textContent = action.title || "Untitled";
+                tit.title = action.title || "";
+                left.appendChild(lab);
+                left.appendChild(tit);
+                var share = document.createElement("div");
+                share.className = "shrink-0 text-right";
+                var achBig = document.createElement("p");
+                achBig.className = "text-sm font-bold tabular-nums text-emerald-700";
+                achBig.textContent = achStr || "—";
+                share.appendChild(achBig);
+                top.appendChild(left);
+                top.appendChild(share);
+                card.appendChild(top);
+                var barRow = document.createElement("div");
+                barRow.className = "mt-2 flex items-center gap-2";
+                var track = document.createElement("div");
+                track.className = "h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-200/90";
+                var fill = document.createElement("div");
+                fill.className = "h-full rounded-full transition-all";
+                fill.style.backgroundColor = achColors[idx % achColors.length];
+                var barW = achNum != null ? Math.min(100, Math.max(0, achNum)) : 0;
+                fill.style.width = barW + "%";
+                track.appendChild(fill);
+                barRow.appendChild(track);
+                card.appendChild(barRow);
+                wrap.appendChild(card);
+              });
+              achDet.appendChild(wrap);
+            }
+          }
+          if (achFill) {
+            var w = objAch != null ? Math.min(100, Math.max(0, objAch)) : 0;
+            achFill.style.width = w + "%";
+          }
+
+          var msDate = document.getElementById("ap-glance-milestone-date");
+          var msName = document.getElementById("ap-glance-milestone-name");
+          var msCap = document.getElementById("ap-glance-milestone-caption");
+          var aboutEndEl = document.getElementById("ap-glance-about-to-end");
+          var riskEl = document.getElementById("ap-glance-risk");
+          var today = new Date();
+          today.setHours(0, 0, 0, 0);
+          var endDates = tasks
+            .map(function (t) {
+              var d = parseISODate(t.expectedEndDate);
+              if (!d || !t.expectedEndDate) return null;
+              var iso = t.expectedEndDate.match(/^(\d{4}-\d{2}-\d{2})/);
+              return { d: d, iso: iso ? iso[1] : null, name: t.name || "Untitled task", task: t };
+            })
+            .filter(function (x) {
+              return x != null;
+            });
+          var startRows = tasks
+            .map(function (t) {
+              if (normalizeStatus(t.status).indexOf("complete") >= 0) return null;
+              var d = parseISODate(t.startDate);
+              if (!d || !t.startDate) return null;
+              var iso = t.startDate.match(/^(\d{4}-\d{2}-\d{2})/);
+              if (!iso) return null;
+              return { d: d, iso: iso[1], name: t.name || "Untitled task", task: t };
+            })
+            .filter(function (x) {
+              return x != null && x.d >= today;
+            })
+            .sort(function (a, b) {
+              return a.d.getTime() - b.d.getTime();
+            });
+          var firstStartIso = startRows.length > 0 ? startRows[0].iso : null;
+          var tasksOnFirstStart = firstStartIso
+            ? startRows.filter(function (r) {
+                return r.iso === firstStartIso;
+              })
+            : [];
+          if (msDate) {
+            msDate.textContent = firstStartIso ? formatDate(firstStartIso) : "—";
+          }
+          if (msName) {
+            msName.innerHTML = "";
+            if (tasksOnFirstStart.length === 0) {
+              var emptyN = document.createElement("p");
+              emptyN.className = "text-sm font-medium text-slate-500";
+              emptyN.textContent = "—";
+              msName.appendChild(emptyN);
+            } else {
+              tasksOnFirstStart.forEach(function (r) {
+                var np = document.createElement("p");
+                np.className = "text-sm font-semibold leading-snug text-slate-800";
+                np.textContent = r.name;
+                msName.appendChild(np);
+              });
+            }
+          }
+          if (msCap) {
+            if (startRows.length === 0) {
+              msCap.textContent = "No open tasks with a start date on or after today.";
+            } else {
+              msCap.textContent =
+                tasksOnFirstStart.length === 1
+                  ? "Next start date · 1 task"
+                  : "Next start date · " + String(tasksOnFirstStart.length) + " tasks";
+            }
+          }
+          var openEnding = endDates
+            .filter(function (x) {
+              return normalizeStatus(x.task.status).indexOf("complete") < 0;
+            })
+            .sort(function (a, b) {
+              return a.d.getTime() - b.d.getTime();
+            });
+          if (aboutEndEl) {
+            aboutEndEl.innerHTML = "";
+            if (openEnding.length === 0) {
+              var emptyE = document.createElement("p");
+              emptyE.className = "text-[11px] font-medium text-slate-500";
+              emptyE.textContent = "—";
+              aboutEndEl.appendChild(emptyE);
+            } else {
+              var maxEnd = 6;
+              openEnding.slice(0, maxEnd).forEach(function (x) {
+                var row = document.createElement("p");
+                row.className = "text-[11px] font-medium leading-snug text-slate-700";
+                row.textContent = x.name + " · ends " + formatDate(x.iso);
+                aboutEndEl.appendChild(row);
+              });
+              if (openEnding.length > maxEnd) {
+                var more = document.createElement("p");
+                more.className = "text-[10px] text-slate-500";
+                more.textContent =
+                  "and " + String(openEnding.length - maxEnd) + " more open task(s) with end dates…";
+                aboutEndEl.appendChild(more);
+              }
+            }
+          }
+          var overdueCount = 0;
+          tasks.forEach(function (t) {
+            if (normalizeStatus(t.status).indexOf("complete") >= 0) return;
+            var d = parseISODate(t.expectedEndDate);
+            if (d && d < today) overdueCount += 1;
+          });
+          if (riskEl) {
+            if (overdueCount === 0) {
+              riskEl.textContent = "No overdue open tasks";
+              riskEl.className = "mt-3 font-mono text-[11px] font-semibold text-slate-600";
+            } else {
+              riskEl.textContent =
+                overdueCount === 1 ? "1 open task past end date" : String(overdueCount) + " open tasks past end date";
+              riskEl.className = "mt-3 font-mono text-[11px] font-semibold text-amber-800";
+            }
+          }
+
+          var legEl = document.getElementById("ap-glance-weight-legend");
+          var wBar = document.getElementById("ap-glance-weight-bar");
+          var sumNote = document.getElementById("ap-glance-weight-sum");
+          var barColors = ["#ea580c", "#d97706", "#64748b", "#0284c7", "#7c3aed"];
+          if (legEl) {
+            legEl.innerHTML = "";
+          }
+          if (wBar) {
+            wBar.innerHTML = "";
+          }
+          if (sumNote) {
+            sumNote.textContent = "";
+          }
+          if (actions.length && wBar && legEl) {
+            var weights = [];
+            var sumParsed = 0;
+            actions.forEach(function (action, i) {
+              var wm = (action.totalWeight || "").match(/(\d+(?:\.\d+)?)/);
+              var pct = wm ? parseFloat(wm[1], 10) : 0;
+              weights.push({ pct: pct, title: action.title || "Action " + String(i + 1), i: i });
+              sumParsed += pct;
+            });
+            if (sumNote) {
+              var rounded = Math.round(sumParsed * 10) / 10;
+              sumNote.textContent =
+                "Declared weights sum to " +
+                (rounded % 1 === 0 ? String(Math.round(rounded)) : String(rounded)) +
+                "% · share of objective";
+            }
+            var nSeg = weights.length;
+            weights.forEach(function (w, idx) {
+              var color = barColors[w.i % barColors.length];
+              var card = document.createElement("div");
+              card.className =
+                "flex min-w-0 gap-2 rounded-xl border border-slate-200/80 bg-white p-2 shadow-sm ring-1 ring-slate-100/60";
+              var sw = document.createElement("div");
+              sw.className = "mt-0.5 h-7 w-1 shrink-0 rounded-full shadow-sm";
+              sw.style.backgroundColor = color;
+              sw.setAttribute("aria-hidden", "true");
+              var body = document.createElement("div");
+              body.className = "min-w-0 flex-1";
+              var lab = document.createElement("p");
+              lab.className = "text-[10px] font-bold uppercase tracking-wide text-slate-500";
+              lab.textContent = "Action " + String(idx + 1);
+              var tit = document.createElement("p");
+              tit.className = "mt-0.5 text-xs font-semibold leading-snug text-slate-900 sm:text-sm";
+              tit.textContent = w.title;
+              tit.title = w.title;
+              var pctRow = document.createElement("p");
+              pctRow.className = "mt-1 text-base font-bold tabular-nums leading-none";
+              pctRow.style.color = color;
+              pctRow.textContent = String(w.pct) + "%";
+              body.appendChild(lab);
+              body.appendChild(tit);
+              body.appendChild(pctRow);
+              card.appendChild(sw);
+              card.appendChild(body);
+              legEl.appendChild(card);
+            });
+            var scale = sumParsed > 0 ? sumParsed : 0;
+            weights.forEach(function (w, idx) {
+              var color = barColors[w.i % barColors.length];
+              var seg = document.createElement("div");
+              seg.style.flex = scale > 0 ? String(w.pct) + " 1 0%" : String(100 / nSeg) + " 1 0%";
+              seg.style.minWidth = "0";
+              seg.style.backgroundColor = color;
+              if (idx === 0) {
+                seg.style.borderTopLeftRadius = "9999px";
+                seg.style.borderBottomLeftRadius = "9999px";
+              }
+              if (idx === nSeg - 1) {
+                seg.style.borderTopRightRadius = "9999px";
+                seg.style.borderBottomRightRadius = "9999px";
+              }
+              seg.title = w.title + " — " + String(w.pct) + "%";
+              wBar.appendChild(seg);
+            });
+          }
+        }
+
+        function fieldCell(label, value, wide, mode) {
+          mode = mode || "default";
+          var d = document.createElement("div");
+          var base =
+            "min-w-0 rounded-lg border px-2.5 py-2 transition duration-150 sm:px-3 sm:py-2" +
+            (wide ? " sm:col-span-2" : "");
+          if (mode === "metric") {
+            d.className =
+              base +
+              " border-orange-100/90 bg-gradient-to-br from-orange-50/80 to-amber-50/50 ring-1 ring-orange-100/60 hover:border-orange-200/70 hover:shadow-sm";
+          } else {
+            d.className =
+              base +
+              " border-slate-100/90 bg-white ring-1 ring-slate-100/50 hover:border-slate-200 hover:bg-slate-50/40 hover:shadow-sm";
+          }
+          var l = document.createElement("p");
+          l.className = "text-[9px] font-bold uppercase tracking-wide text-slate-500 leading-tight";
+          l.textContent = label;
+          var v = document.createElement("div");
+          v.className =
+            "mt-1 whitespace-pre-wrap text-xs leading-snug text-slate-800 break-words sm:text-[13px] sm:leading-snug";
+          var display = value != null && value !== "" ? String(value) : "—";
+          if (mode === "status" && value) {
+            var pill = document.createElement("span");
+            pill.className =
+              "inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold " + taskStatusPillClass(value);
+            pill.textContent = value;
+            v.appendChild(pill);
+          } else {
+            v.textContent = display;
+          }
+          d.appendChild(l);
+          d.appendChild(v);
+          return d;
+        }
+
+        function openTaskModal() {
+          if (!taskModal) return;
+          taskModal.classList.remove("hidden");
+          taskModal.classList.add("flex");
+          document.documentElement.classList.add("overflow-hidden");
+        }
+
+        function closeTaskModal() {
+          if (!taskModal) return;
+          taskModal.classList.add("hidden");
+          taskModal.classList.remove("flex");
+          document.documentElement.classList.remove("overflow-hidden");
+          if (taskModalFooter) {
+            taskModalFooter.classList.add("hidden");
+            taskModalFooter.innerHTML = "";
+          }
+          taskModalCtx = null;
+        }
+
+        function openActionEditModal(action, actionIndex) {
+          if (!actionEditModal || !actionEditForm) return;
+          actionEditCtx = { action: action, index: actionIndex };
+          var tIn = actionEditForm.querySelector("[name=\"actionTitle\"]");
+          var wIn = actionEditForm.querySelector("[name=\"totalWeight\"]");
+          var aIn = actionEditForm.querySelector("[name=\"totalAchievement\"]");
+          if (tIn) tIn.value = action.title || "";
+          if (wIn) wIn.value = action.totalWeight || "";
+          if (aIn) aIn.value = action.totalAchievement != null ? String(action.totalAchievement) : "";
+          actionEditModal.classList.remove("hidden");
+          actionEditModal.classList.add("flex");
+        }
+
+        function closeActionEditModal() {
+          if (!actionEditModal) return;
+          actionEditModal.classList.add("hidden");
+          actionEditModal.classList.remove("flex");
+          actionEditCtx = null;
+        }
+
+        function setTaskModalFooterReadonly() {
+          if (!taskModalFooter) return;
+          taskModalFooter.classList.remove("hidden");
+          taskModalFooter.innerHTML = "";
+          var editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className =
+            "inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/40 focus-visible:ring-offset-2 sm:w-auto";
+          editBtn.textContent = "Edit details";
+          editBtn.addEventListener("click", showTaskDetailEditForm);
+          taskModalFooter.appendChild(editBtn);
+        }
+
+        function setTaskModalFooterEditing() {
+          if (!taskModalFooter) return;
+          taskModalFooter.innerHTML = "";
+          var saveBtn = document.createElement("button");
+          saveBtn.type = "button";
+          saveBtn.className =
+            "inline-flex flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-orange-500/25 transition hover:from-orange-600 hover:to-orange-700 sm:flex-none sm:px-6";
+          saveBtn.textContent = "Save";
+          saveBtn.addEventListener("click", saveTaskDetailEdit);
+          var cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className =
+            "inline-flex flex-1 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50 sm:flex-none";
+          cancelBtn.textContent = "Cancel";
+          cancelBtn.addEventListener("click", function () {
+            if (taskModalCtx) {
+              populateTaskModal(
+                taskModalCtx.task,
+                taskModalCtx.taskIndex,
+                taskModalCtx.actionIndex,
+                taskModalCtx.action
+              );
+            }
+          });
+          var row = document.createElement("div");
+          row.className = "flex flex-wrap gap-2";
+          row.appendChild(saveBtn);
+          row.appendChild(cancelBtn);
+          taskModalFooter.appendChild(row);
+        }
+
+        function showTaskDetailEditForm() {
+          if (!taskModalCtx || !taskModalBody) return;
+          var task = taskModalCtx.task;
+          taskModalBody.innerHTML = "";
+          var form = document.createElement("div");
+          form.id = "task-inline-edit-fields";
+          form.className = "grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2";
+
+          function addField(name, label, value, wide, multiline) {
+            var lab = document.createElement("label");
+            lab.className = (wide ? "sm:col-span-2 " : "") + "block";
+            var sp = document.createElement("span");
+            sp.className = "text-[11px] font-bold uppercase tracking-wide text-slate-500";
+            sp.textContent = label;
+            var input;
+            if (multiline) {
+              input = document.createElement("textarea");
+              input.rows = 3;
+              input.className =
+                "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400/25";
+            } else {
+              input = document.createElement("input");
+              input.type = "text";
+              input.className =
+                "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400/25";
+            }
+            input.name = name;
+            input.value = value != null ? String(value) : "";
+            lab.appendChild(sp);
+            lab.appendChild(input);
+            form.appendChild(lab);
+          }
+
+          addField("name", "Task name", task.name, false, false);
+          addField("weight", "Weight", task.weight, false, false);
+          addField("mainEntity", "Main entity", task.mainEntity, false, false);
+          addField("supportingEntities", "Supporting entity/s", task.supportingEntities, false, false);
+          addField("humanResources", "Human resources required", task.humanResources, true, true);
+          addField("financialResources", "Financial resources required", task.financialResources, true, true);
+          addField("startDate", "Start date (YYYY-MM-DD)", task.startDate, false, false);
+          addField("expectedEndDate", "Expected end date (YYYY-MM-DD)", task.expectedEndDate, false, false);
+          addField("performanceIndicators", "Performance indicators", task.performanceIndicators, true, true);
+          addField("targetValue", "Target value", task.targetValue, false, false);
+          addField("actualValueAchieved", "Actual value achieved", task.actualValueAchieved, true, true);
+          addField("achievementPercentage", "Achievement percentage", task.achievementPercentage, false, false);
+          addField(
+            "actionContributionPercentage",
+            "Action contribution percentage",
+            task.actionContributionPercentage,
+            false,
+            false
+          );
+          addField("status", "Status", task.status, false, false);
+          addField("requestStatus", "Request status", task.requestStatus, false, false);
+          addField("notes", "Notes", task.notes, true, true);
+
+          taskModalBody.appendChild(form);
+          setTaskModalFooterEditing();
+        }
+
+        function saveTaskDetailEdit() {
+          if (!taskModalCtx) return;
+          var task = taskModalCtx.task;
+          var form = document.getElementById("task-inline-edit-fields");
+          if (!form) return;
+          function val(name) {
+            var el = form.querySelector("[name=\"" + name + "\"]");
+            return el ? el.value.trim() : "";
+          }
+          task.name = val("name");
+          task.weight = val("weight");
+          task.mainEntity = val("mainEntity");
+          task.supportingEntities = val("supportingEntities");
+          task.humanResources = val("humanResources");
+          task.financialResources = val("financialResources");
+          task.startDate = val("startDate");
+          task.expectedEndDate = val("expectedEndDate");
+          task.performanceIndicators = val("performanceIndicators");
+          task.targetValue = val("targetValue");
+          task.actualValueAchieved = val("actualValueAchieved");
+          task.achievementPercentage = val("achievementPercentage");
+          task.actionContributionPercentage = val("actionContributionPercentage");
+          task.status = val("status") || "Not started";
+          task.requestStatus = val("requestStatus") || "—";
+          task.notes = val("notes");
+          renderActions();
+          populateTaskModal(
+            task,
+            taskModalCtx.taskIndex,
+            taskModalCtx.actionIndex,
+            taskModalCtx.action
+          );
+        }
+
+        function buildRequestStatusPill(requestLabel) {
+          var wrap = document.createElement("span");
+          wrap.className =
+            "inline-flex max-w-full items-center rounded-xl border border-amber-200/90 bg-gradient-to-b from-amber-50 to-amber-100/60 px-2.5 py-1.5 text-[10px] font-semibold leading-snug text-amber-950 ring-1 ring-amber-100/70";
+          wrap.textContent =
+            requestLabel && String(requestLabel).trim() !== "" ? String(requestLabel).trim() : "—";
+          return wrap;
+        }
+
+        function populateTaskModal(task, taskIndex, actionIndex, action) {
+          if (!taskModalTitle || !taskModalBody) return;
+          var actionTitle = action && action.title ? action.title : "";
+          taskModalCtx = {
+            task: task,
+            taskIndex: taskIndex,
+            actionIndex: actionIndex,
+            action: action,
+          };
+          taskModalTitle.textContent =
+            "Task " +
+            String(taskIndex + 1) +
+            " · Action " +
+            String(actionIndex + 1) +
+            (actionTitle ? " — " + actionTitle : "");
+          taskModalBody.innerHTML = "";
+          var grid = document.createElement("div");
+          grid.className =
+            "grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-x-3 sm:gap-y-2";
+          grid.appendChild(fieldCell("Weight", task.weight, false, "metric"));
+          grid.appendChild(fieldCell("Main entity", task.mainEntity));
+          grid.appendChild(fieldCell("Supporting entity/s", task.supportingEntities));
+          grid.appendChild(fieldCell("Human resources required", task.humanResources));
+          grid.appendChild(fieldCell("Financial resources required", task.financialResources));
+          grid.appendChild(fieldCell("Start date", formatDate(task.startDate)));
+          grid.appendChild(fieldCell("Expected end date", formatDate(task.expectedEndDate)));
+          grid.appendChild(fieldCell("Performance indicators", task.performanceIndicators, true));
+          grid.appendChild(fieldCell("Target value", task.targetValue));
+          grid.appendChild(fieldCell("Actual value achieved", task.actualValueAchieved));
+          grid.appendChild(fieldCell("Achievement percentage", task.achievementPercentage, false, "metric"));
+          grid.appendChild(
+            fieldCell("Action contribution percentage", task.actionContributionPercentage, false, "metric")
+          );
+          grid.appendChild(fieldCell("Status", task.status, false, "status"));
+          grid.appendChild(fieldCell("Request status", task.requestStatus));
+          grid.appendChild(fieldCell("Notes", task.notes, true));
+          taskModalBody.appendChild(grid);
+          setTaskModalFooterReadonly();
+        }
+
+        function renderTask(task, taskIndex, actionIndex, action) {
+          var article = document.createElement("article");
+          article.className =
+            "group flex w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/65 bg-white shadow-sm ring-1 ring-slate-100/45 transition duration-300 hover:border-orange-200/50 hover:shadow-md";
+
+          var head = document.createElement("div");
+          head.className = "flex items-start gap-3 px-3 pb-1 pt-3 sm:gap-3 sm:px-4 sm:pt-4";
+          var headLeft = document.createElement("div");
+          headLeft.className = "flex min-w-0 flex-1 items-start gap-3";
+          var num = document.createElement("span");
+          num.className =
+            "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 text-sm font-bold text-white shadow-md shadow-orange-500/25";
+          num.textContent = String(taskIndex + 1);
+          num.setAttribute("aria-hidden", "true");
+          var headText = document.createElement("div");
+          headText.className = "min-w-0 flex-1 pt-0.5";
+          var taskNumLabel = document.createElement("p");
+          taskNumLabel.className = "text-[11px] font-bold text-slate-600";
+          taskNumLabel.textContent = "Task " + String(taskIndex + 1);
+          var th = document.createElement("h3");
+          th.className = "mt-0.5 line-clamp-2 text-sm font-bold text-slate-900 sm:text-base";
+          th.textContent = task.name || "—";
+          headText.appendChild(taskNumLabel);
+          headText.appendChild(th);
+          headLeft.appendChild(num);
+          headLeft.appendChild(headText);
+          head.appendChild(headLeft);
+          article.appendChild(head);
+
+          var meta = document.createElement("div");
+          meta.className =
+            "mt-2 flex flex-col gap-3 border-t border-slate-100 bg-gradient-to-br from-slate-50/95 via-white to-orange-50/25 px-3 py-3 sm:mt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-4 sm:py-3.5";
+
+          var reqCol = document.createElement("div");
+          reqCol.className = "flex min-w-0 flex-1 flex-col gap-2 sm:max-w-md sm:flex-row sm:items-center sm:gap-3";
+          var reqLab = document.createElement("span");
+          reqLab.className = "shrink-0 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500";
+          reqLab.textContent = "Request status";
+          var reqPillSlot = document.createElement("div");
+          reqPillSlot.className = "min-w-0 sm:flex-1";
+          reqPillSlot.appendChild(buildRequestStatusPill(task.requestStatus));
+          reqCol.appendChild(reqLab);
+          reqCol.appendChild(reqPillSlot);
+
+          var detailsBtn = document.createElement("button");
+          detailsBtn.type = "button";
+          detailsBtn.className =
+            "inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/40 focus-visible:ring-offset-2 sm:w-auto";
+          detailsBtn.textContent = "View details";
+          detailsBtn.setAttribute(
+            "aria-label",
+            "View full task details for task " +
+              String(taskIndex + 1) +
+              " under action " +
+              String(actionIndex + 1)
+          );
+          detailsBtn.addEventListener("click", function () {
+            populateTaskModal(task, taskIndex, actionIndex, action);
+            openTaskModal();
+          });
+
+          var deleteTaskBtn = document.createElement("button");
+          deleteTaskBtn.type = "button";
+          deleteTaskBtn.className =
+            "inline-flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50/80 px-4 py-2.5 text-sm font-semibold text-rose-800 shadow-sm transition hover:border-rose-300 hover:bg-rose-100/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/40 focus-visible:ring-offset-2 sm:w-auto";
+          deleteTaskBtn.textContent = "Delete task";
+          deleteTaskBtn.setAttribute(
+            "aria-label",
+            "Delete task " + String(taskIndex + 1) + " under action " + String(actionIndex + 1)
+          );
+          deleteTaskBtn.addEventListener("click", function () {
+            if (!confirm("Remove this task from the action?")) return;
+            var list = action && action.tasks;
+            if (!Array.isArray(list) || taskIndex < 0 || taskIndex >= list.length) return;
+            list.splice(taskIndex, 1);
+            closeTaskModal();
+            renderActions();
+          });
+
+          var btnRow = document.createElement("div");
+          btnRow.className = "flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-end";
+          btnRow.appendChild(detailsBtn);
+          btnRow.appendChild(deleteTaskBtn);
+
+          meta.appendChild(reqCol);
+          meta.appendChild(btnRow);
+          article.appendChild(meta);
+
+          return article;
+        }
+
+        function renderAction(action, actionIndex) {
+          var card = document.createElement("section");
+          card.className =
+            "overflow-hidden rounded-2xl border border-slate-200/70 bg-gradient-to-b from-white via-white to-slate-50/25 shadow-soft ring-1 ring-slate-200/35 transition duration-300 hover:shadow-lift";
+          card.setAttribute("aria-labelledby", "ap-action-" + String(actionIndex));
+
+          var top = document.createElement("div");
+          top.className =
+            "flex flex-col items-start gap-3 border-b border-orange-100/60 bg-gradient-to-b from-orange-50/45 via-white to-white px-4 py-4 sm:gap-4 sm:px-6";
+          var badge = document.createElement("span");
+          badge.className =
+            "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 text-sm font-bold text-white shadow-md shadow-orange-500/25";
+          badge.textContent = String(actionIndex + 1);
+          badge.setAttribute("aria-hidden", "true");
+          var titleWrap = document.createElement("div");
+          titleWrap.className = "min-w-0 w-full";
+          var actionLabel = document.createElement("p");
+          actionLabel.className = "text-[10px] font-bold uppercase tracking-[0.12em] text-orange-800/55";
+          actionLabel.textContent = "Action";
+          var titleRow = document.createElement("div");
+          titleRow.className =
+            "mt-0.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3";
+          var h2 = document.createElement("h2");
+          h2.id = "ap-action-" + String(actionIndex);
+          h2.className =
+            "min-w-0 flex-1 text-base font-bold leading-snug text-slate-900 sm:text-lg";
+          h2.textContent = action.title || "Untitled action";
+          var tasks = action.tasks || [];
+          var weightDisplay = action.totalWeight || sumTaskWeightsPercent(tasks) || "—";
+          var achievementDisplay =
+            action.totalAchievement != null && action.totalAchievement !== ""
+              ? String(action.totalAchievement)
+              : aggregateActionAchievementPercent(tasks) || "—";
+
+          var statsWrap = document.createElement("div");
+          statsWrap.className =
+            "flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-stretch sm:justify-end sm:gap-2";
+
+          var weightBtn = document.createElement("button");
+          weightBtn.type = "button";
+          weightBtn.disabled = true;
+          weightBtn.className =
+            "inline-flex w-full cursor-not-allowed items-center gap-1.5 rounded-lg border border-sky-200/90 bg-gradient-to-b from-sky-50/90 to-white px-3 py-2 text-xs shadow-sm ring-1 ring-sky-100/70 select-none disabled:pointer-events-none disabled:opacity-100 sm:w-auto sm:py-1.5 sm:text-sm";
+          weightBtn.setAttribute("aria-label", "Total weight " + weightDisplay);
+          var wLab = document.createElement("span");
+          wLab.className = "font-semibold text-sky-800/70";
+          wLab.textContent = "Total weight";
+          var wVal = document.createElement("span");
+          wVal.className = "font-bold tabular-nums text-sky-700";
+          wVal.textContent = weightDisplay;
+          weightBtn.appendChild(wLab);
+          weightBtn.appendChild(wVal);
+
+          var achievementBtn = document.createElement("button");
+          achievementBtn.type = "button";
+          achievementBtn.disabled = true;
+          achievementBtn.className =
+            "inline-flex w-full cursor-not-allowed items-center gap-1.5 rounded-lg border border-emerald-200/90 bg-gradient-to-b from-emerald-50/90 to-white px-3 py-2 text-xs shadow-sm ring-1 ring-emerald-100/70 select-none disabled:pointer-events-none disabled:opacity-100 sm:w-auto sm:py-1.5 sm:text-sm";
+          achievementBtn.setAttribute("aria-label", "Total achievement " + achievementDisplay);
+          var aLab = document.createElement("span");
+          aLab.className = "font-semibold text-emerald-800/70";
+          aLab.textContent = "Total achievement";
+          var aVal = document.createElement("span");
+          aVal.className = "font-bold tabular-nums text-emerald-700";
+          aVal.textContent = achievementDisplay;
+          achievementBtn.appendChild(aLab);
+          achievementBtn.appendChild(aVal);
+
+          statsWrap.appendChild(weightBtn);
+          statsWrap.appendChild(achievementBtn);
+
+          titleRow.appendChild(h2);
+          titleRow.appendChild(statsWrap);
+          var taskCount = tasks.length;
+          var countEl = document.createElement("p");
+          countEl.className = "mt-1 text-xs font-medium text-slate-500";
+          countEl.textContent = taskCount === 1 ? "1 task" : taskCount + " tasks";
+          titleWrap.appendChild(actionLabel);
+          titleWrap.appendChild(titleRow);
+          titleWrap.appendChild(countEl);
+
+          var actionBar = document.createElement("div");
+          actionBar.className = "mt-3 flex flex-wrap gap-2";
+          var editActionBtn = document.createElement("button");
+          editActionBtn.type = "button";
+          editActionBtn.className =
+            "inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/40 sm:text-sm";
+          editActionBtn.textContent = "Edit action";
+          editActionBtn.addEventListener("click", function () {
+            openActionEditModal(action, actionIndex);
+          });
+          var addTaskBtn = document.createElement("button");
+          addTaskBtn.type = "button";
+          addTaskBtn.className =
+            "inline-flex items-center justify-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50/90 px-3 py-2 text-xs font-semibold text-orange-800 shadow-sm transition hover:border-orange-300 hover:bg-orange-100/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/40 sm:text-sm";
+          addTaskBtn.textContent = "Add task";
+          addTaskBtn.addEventListener("click", function () {
+            if (!Array.isArray(action.tasks)) action.tasks = [];
+            action.tasks.push(newTaskTemplate());
+            renderActions();
+          });
+          var deleteActionBtn = document.createElement("button");
+          deleteActionBtn.type = "button";
+          deleteActionBtn.className =
+            "inline-flex items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50/80 px-3 py-2 text-xs font-semibold text-rose-800 shadow-sm transition hover:border-rose-300 hover:bg-rose-100/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/40 sm:text-sm";
+          deleteActionBtn.textContent = "Delete action";
+          deleteActionBtn.addEventListener("click", function () {
+            if (!confirm("Remove this action and all of its tasks?")) return;
+            actionsData.splice(actionIndex, 1);
+            closeTaskModal();
+            closeActionEditModal();
+            renderActions();
+          });
+          actionBar.appendChild(editActionBtn);
+          actionBar.appendChild(addTaskBtn);
+          actionBar.appendChild(deleteActionBtn);
+          titleWrap.appendChild(actionBar);
+
+          top.appendChild(badge);
+          top.appendChild(titleWrap);
+          card.appendChild(top);
+
+          var body = document.createElement("div");
+          body.className =
+            "grid grid-cols-1 gap-3 bg-slate-50/20 p-3 md:grid-cols-2 md:gap-3.5 md:items-start md:p-4 lg:gap-4";
+          if (!tasks.length) {
+            var empty = document.createElement("p");
+            empty.className =
+              "col-span-full rounded-xl border border-dashed border-slate-200/80 bg-white/80 px-4 py-8 text-center text-sm text-slate-500 ring-1 ring-slate-100/60";
+            empty.textContent = "No tasks under this action yet.";
+            body.appendChild(empty);
+          } else {
+            tasks.forEach(function (t, i) {
+              body.appendChild(renderTask(t, i, actionIndex, action));
+            });
+          }
+          card.appendChild(body);
+          return card;
+        }
+
+        function renderActions() {
+          actionsRoot.innerHTML = "";
+          var totalTasks = actionsData.reduce(function (acc, a) {
+            return acc + ((a.tasks && a.tasks.length) || 0);
+          }, 0);
+          var metaEl = document.getElementById("ap-actions-meta");
+          if (metaEl) {
+            metaEl.textContent = actionsData.length + " actions · " + totalTasks + " tasks";
+          }
+          updateGlanceSummary();
+          actionsData.forEach(function (action, i) {
+            actionsRoot.appendChild(renderAction(action, i));
+          });
+        }
+
+        if (taskModal) {
+          var taskBackdrop = taskModal.querySelector("[data-task-modal-backdrop]");
+          var taskCloseBtn = taskModal.querySelector("[data-task-modal-close]");
+          if (taskBackdrop) taskBackdrop.addEventListener("click", closeTaskModal);
+          if (taskCloseBtn) taskCloseBtn.addEventListener("click", closeTaskModal);
+        }
+        if (actionEditModal && actionEditForm) {
+          var actBackdrop = actionEditModal.querySelector("[data-action-edit-backdrop]");
+          var actClose = actionEditModal.querySelector("[data-action-edit-close]");
+          var actCancel = document.getElementById("action-edit-cancel");
+          if (actBackdrop) actBackdrop.addEventListener("click", closeActionEditModal);
+          if (actClose) actClose.addEventListener("click", closeActionEditModal);
+          if (actCancel) actCancel.addEventListener("click", closeActionEditModal);
+          actionEditForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (!actionEditCtx) return;
+            var act = actionEditCtx.action;
+            var tIn = actionEditForm.querySelector("[name=\"actionTitle\"]");
+            var wIn = actionEditForm.querySelector("[name=\"totalWeight\"]");
+            var aIn = actionEditForm.querySelector("[name=\"totalAchievement\"]");
+            act.title = tIn && tIn.value.trim() ? tIn.value.trim() : "Untitled action";
+            act.totalWeight = wIn && wIn.value.trim() ? wIn.value.trim() : "0%";
+            var ta = aIn && aIn.value.trim() ? aIn.value.trim() : "";
+            if (ta === "") delete act.totalAchievement;
+            else act.totalAchievement = ta;
+            closeActionEditModal();
+            renderActions();
+          });
+        }
+        var addActionBtn = document.getElementById("ap-add-action-btn");
+        if (addActionBtn) {
+          addActionBtn.addEventListener("click", function () {
+            actionsData.push({
+              title: "New action",
+              totalWeight: "0%",
+              tasks: [],
+            });
+            renderActions();
+          });
+        }
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Escape") return;
+          if (actionEditModal && !actionEditModal.classList.contains("hidden")) {
+            closeActionEditModal();
+            return;
+          }
+          if (taskModal && !taskModal.classList.contains("hidden")) {
+            closeTaskModal();
+          }
+        });
+
+        renderActions();
+      })();
+    </script>
+  </body>
+</html>

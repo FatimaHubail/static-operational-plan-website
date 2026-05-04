@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Auditor overview — Operational Plan" />
+    <title>Auditor — Operational Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { sidebar: "#1a1f36" },
+            fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"] },
+            boxShadow: {
+              soft: "0 8px 30px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.03)",
+              lift: "0 12px 40px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-full bg-slate-100 font-sans text-slate-900 antialiased">
+    <div class="flex min-h-screen">
+      <aside class="flex w-[72px] shrink-0 flex-col items-center bg-sidebar py-6 sm:w-20" aria-label="Auditor navigation">
+        <nav class="flex flex-1 flex-col items-center gap-3">
+          <a
+            href="auditor-dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500 text-white shadow-lg shadow-orange-500/30"
+            title="Auditor overview"
+            aria-current="page"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"
+              />
+            </svg>
+          </a>
+          <a
+            href="auditor-queue-actions.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Action queue"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664v.75h-4.5M4.5 15.75v-2.25m0 0h15m-15 0H3m9.75 0H9m9.75 0H15"
+              />
+            </svg>
+          </a>
+        </nav>
+        <div class="mt-auto flex flex-col items-center gap-3 border-t border-white/10 pt-6">
+          <a
+            href="../dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Operational plan workspace"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+              />
+            </svg>
+          </a>
+          <a
+            href="../login.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Log out"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"
+              />
+            </svg>
+          </a>
+        </div>
+      </aside>
+
+      <div
+        class="min-w-0 flex-1 overflow-x-hidden bg-gradient-to-b from-slate-100 via-gray-50 to-orange-50/20 p-4 sm:p-6 lg:p-8"
+      >
+        <header class="mb-6 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <nav
+              aria-label="Breadcrumb"
+              class="inline-flex flex-wrap items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur-sm sm:text-sm"
+            >
+              <span class="text-slate-800">Auditor</span>
+            </nav>
+            <p class="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-orange-900/60">Inspection &amp; approval</p>
+            <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Welcome, Sara</h1>
+            <p class="mt-2 max-w-2xl text-sm text-slate-600">
+              New actions from <span class="font-medium text-slate-800">Add action</span> and objectives from
+              <span class="font-medium text-slate-800">Add operational objectives</span> appear in your queue for review
+              before they are finalized in the plan.
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-wrap gap-2">
+            <a
+              href="auditor-queue-actions.html"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 transition hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2"
+            >
+              Action queue
+            </a>
+            <a
+              href="auditor-queue-objectives.html"
+              class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-orange-200 bg-white px-5 py-2.5 text-sm font-semibold text-orange-800 shadow-sm transition hover:bg-orange-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2"
+            >
+              Objective queue
+            </a>
+          </div>
+        </header>
+
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <section class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200/60 sm:p-7">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Waiting actions</p>
+            <p class="mt-2 text-3xl font-bold tabular-nums text-amber-700">2</p>
+            <p class="mt-1 text-xs text-slate-500">From Add action · pending inspection</p>
+          </section>
+          <section class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200/60 sm:p-7">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Waiting objectives</p>
+            <p class="mt-2 text-3xl font-bold tabular-nums text-amber-700">2</p>
+            <p class="mt-1 text-xs text-slate-500">From Add operational objectives · pending inspection</p>
+          </section>
+          <section class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200/60 sm:p-7">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Accepted (30 days)</p>
+            <p class="mt-2 text-3xl font-bold tabular-nums text-emerald-700">18</p>
+            <p class="mt-1 text-xs text-slate-500">No further edits requested</p>
+          </section>
+          <section class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200/60 sm:p-7">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Returned for edits</p>
+            <p class="mt-2 text-3xl font-bold tabular-nums text-slate-800">6</p>
+            <p class="mt-1 text-xs text-slate-500">Submitter notified with your notes</p>
+          </section>
+        </div>
+
+        <div class="mt-6 grid gap-6 lg:grid-cols-2 lg:items-start">
+          <section
+            class="flex min-h-0 flex-col rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-200/60 sm:p-6"
+            aria-labelledby="auditor-notifications-heading"
+          >
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <h2 id="auditor-notifications-heading" class="text-base font-bold text-slate-900">Notifications</h2>
+              <span class="rounded-full bg-orange-100 px-2 py-0.5 text-[11px] font-semibold text-orange-600">4 new</span>
+            </div>
+            <ul class="min-h-0 flex-1 divide-y divide-slate-100">
+              <li class="py-3 first:pt-0">
+                <a
+                  href="auditor-review-action.html"
+                  class="flex w-full gap-3 text-left transition hover:opacity-90"
+                >
+                  <span class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6h.008v.008H9V6zm0 3h.008v.008H9V9zm0 3h.008v.008H9v-.008zm0 3h.008v.008H9v-.008zm3 0h.008v.008H12v-.008zm0 3h.008v.008H12v-.008zm3-6h.008v.008H15V9zm0 3h.008v.008H15v-.008zm0 3h.008v.008H15v-.008z"
+                      />
+                    </svg>
+                    <span class="absolute right-1 top-1 h-2 w-2 rounded-full bg-orange-500 ring-2 ring-white" aria-hidden="true"></span>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[13px] font-semibold leading-snug text-slate-900">New action awaiting review</p>
+                    <p class="mt-0.5 text-xs leading-snug text-slate-600">Faculty KPI mapping — A. Khalil</p>
+                    <p class="mt-1 text-[11px] font-medium text-slate-400">2 hours ago</p>
+                  </div>
+                </a>
+              </li>
+              <li class="py-3">
+                <a
+                  href="auditor-review-objective.html"
+                  class="flex w-full gap-3 text-left transition hover:opacity-90"
+                >
+                  <span class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664v.75h-4.5M4.5 15.75v-2.25m0 0h15m-15 0H3m9.75 0H9m9.75 0H15"
+                      />
+                    </svg>
+                    <span class="absolute right-1 top-1 h-2 w-2 rounded-full bg-orange-500 ring-2 ring-white" aria-hidden="true"></span>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[13px] font-semibold leading-snug text-slate-900">New objective submitted</p>
+                    <p class="mt-0.5 text-xs leading-snug text-slate-600">Research visibility — N. Hassan</p>
+                    <p class="mt-1 text-[11px] font-medium text-slate-400">Today · 09:40</p>
+                  </div>
+                </a>
+              </li>
+              <li class="py-3">
+                <a href="auditor-queue-actions.html" class="flex w-full gap-3 text-left transition hover:opacity-90">
+                  <span class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="absolute right-1 top-1 h-2 w-2 rounded-full bg-orange-500 ring-2 ring-white" aria-hidden="true"></span>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[13px] font-semibold leading-snug text-slate-900">Submission accepted</p>
+                    <p class="mt-0.5 text-xs leading-snug text-slate-600">REQ-2026-0138 · Budget alignment</p>
+                    <p class="mt-1 text-[11px] font-medium text-slate-400">Yesterday</p>
+                  </div>
+                </a>
+              </li>
+              <li class="py-3 last:pb-0">
+                <a href="auditor-queue-objectives.html" class="flex w-full gap-3 text-left transition hover:opacity-90">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"
+                      />
+                    </svg>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[13px] font-semibold leading-snug text-slate-900">Resubmission received</p>
+                    <p class="mt-0.5 text-xs leading-snug text-slate-600">Digital services uptime — Finance</p>
+                    <p class="mt-1 text-[11px] font-medium text-slate-400">2 days ago</p>
+                  </div>
+                </a>
+              </li>
+            </ul>
+            <a
+              href="notifications.html"
+              class="mt-3 inline-flex w-full shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white py-2 text-xs font-semibold text-slate-700 transition hover:bg-gray-50"
+            >
+              View all notifications
+            </a>
+          </section>
+
+          <section
+            class="flex min-h-[20rem] flex-col rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200/60 sm:p-8 lg:min-h-[28rem] lg:p-10"
+          >
+            <h2 class="text-xl font-bold text-slate-900">Latest in queue</h2>
+            <p class="mt-1 text-sm text-slate-500">Open an item to inspect the full submission and record your decision.</p>
+            <ul class="mt-6 flex flex-col gap-4">
+              <li>
+                <a
+                  href="auditor-review-action.html"
+                  class="flex min-h-[7.5rem] flex-col justify-center rounded-2xl border border-slate-100 bg-slate-50/80 p-5 transition hover:border-orange-200 hover:bg-orange-50/40 sm:min-h-[8.5rem] sm:p-6"
+                >
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="rounded-full bg-orange-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-orange-800">Action</span>
+                    <span class="text-xs font-semibold text-amber-700">Pending</span>
+                  </div>
+                  <p class="mt-3 text-base font-semibold text-slate-900 sm:text-lg">Faculty KPI mapping and sign-off</p>
+                  <p class="mt-1 text-sm text-slate-500">Ahmed Khalil · College of Science · 2 hours ago</p>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="auditor-review-objective.html"
+                  class="flex min-h-[7.5rem] flex-col justify-center rounded-2xl border border-slate-100 bg-slate-50/80 p-5 transition hover:border-orange-200 hover:bg-orange-50/40 sm:min-h-[8.5rem] sm:p-6"
+                >
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="rounded-full bg-slate-200 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-800">Objective</span>
+                    <span class="text-xs font-semibold text-amber-700">Pending</span>
+                  </div>
+                  <p class="mt-3 text-base font-semibold text-slate-900 sm:text-lg">Improve research output visibility</p>
+                  <p class="mt-1 text-sm text-slate-500">Noor Hassan · Planning · Today</p>
+                </a>
+              </li>
+            </ul>
+            <div class="mt-6 flex flex-col gap-2 sm:flex-row sm:gap-3">
+              <a
+                href="auditor-queue-actions.html"
+                class="inline-flex flex-1 items-center justify-center rounded-full border border-slate-200 py-3 text-sm font-semibold text-slate-700 transition hover:bg-gray-50"
+              >
+                View action queue
+              </a>
+              <a
+                href="auditor-queue-objectives.html"
+                class="inline-flex flex-1 items-center justify-center rounded-full border border-slate-200 py-3 text-sm font-semibold text-slate-700 transition hover:bg-gray-50"
+              >
+                View objective queue
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

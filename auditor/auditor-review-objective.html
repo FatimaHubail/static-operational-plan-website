@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Review objective submission — Auditor" />
+    <title>Review objective — Auditor — Operational Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { sidebar: "#1a1f36" },
+            fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"] },
+            boxShadow: {
+              soft: "0 8px 30px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.03)",
+              lift: "0 12px 40px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-full bg-slate-100 font-sans text-slate-900 antialiased">
+    <div class="flex min-h-screen">
+      <aside class="flex w-[72px] shrink-0 flex-col items-center bg-sidebar py-6 sm:w-20" aria-label="Auditor navigation">
+        <nav class="flex flex-1 flex-col items-center gap-3">
+          <a
+            href="auditor-dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Auditor overview"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"
+              />
+            </svg>
+          </a>
+          <a
+            href="auditor-queue-objectives.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500 text-white shadow-lg shadow-orange-500/30"
+            title="Objective queue"
+            aria-current="page"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664v.75h-4.5M4.5 15.75v-2.25m0 0h15m-15 0H3m9.75 0H9m9.75 0H15"
+              />
+            </svg>
+          </a>
+        </nav>
+        <div class="mt-auto flex flex-col items-center gap-3 border-t border-white/10 pt-6">
+          <a
+            href="../dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Operational plan workspace"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+              />
+            </svg>
+          </a>
+          <a
+            href="../login.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Log out"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"
+              />
+            </svg>
+          </a>
+        </div>
+      </aside>
+
+      <div
+        class="min-w-0 flex-1 overflow-x-hidden bg-gradient-to-b from-slate-100 via-gray-50 to-orange-50/20 p-4 sm:p-6 lg:p-8"
+      >
+        <header class="mb-6 sm:mb-8">
+          <nav
+            aria-label="Breadcrumb"
+            class="inline-flex flex-wrap items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur-sm sm:text-sm"
+          >
+            <a href="auditor-dashboard.html" class="text-orange-600 transition hover:text-orange-700">Auditor</a>
+            <span class="text-slate-300" aria-hidden="true">/</span>
+            <a href="auditor-queue-objectives.html" class="text-orange-600 transition hover:text-orange-700">Objective queue</a>
+            <span class="text-slate-300" aria-hidden="true">/</span>
+            <span class="text-slate-800">Objective</span>
+          </nav>
+          <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p id="review-request-id" class="font-mono text-xs font-semibold text-slate-500">REQ-2026-0141</p>
+              <h1 id="review-page-title" class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                Review operational objective
+              </h1>
+              <p id="review-meta-line" class="mt-2 text-sm text-slate-600">
+                Submitted by <span class="font-medium text-slate-800">Noor Hassan</span> · Source:
+                <a href="../add-operational-objectives.html" class="font-medium text-orange-600 hover:text-orange-700"
+                  >Add operational objectives</a
+                >
+                · Today
+              </p>
+            </div>
+            <span
+              id="auditor-status-badge"
+              class="inline-flex w-fit items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900"
+              >Pending auditor review</span
+            >
+          </div>
+        </header>
+
+        <div
+          id="edited-resubmit-callout"
+          class="mb-6 hidden rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950 shadow-sm ring-1 ring-sky-100"
+          role="status"
+        >
+          <p class="font-semibold">Edited resubmission</p>
+          <p class="mt-1 text-sky-900/90">
+            The submitter revised this objective after your change request. Review the updated fields below, then accept
+            or request further edits.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <section
+            class="overflow-hidden rounded-3xl bg-white shadow-lift ring-1 ring-slate-200/60"
+            aria-labelledby="submitted-oo-heading"
+          >
+            <div class="border-b border-slate-100 bg-gradient-to-r from-slate-50/95 via-white to-slate-100/30 px-6 py-5 sm:px-8">
+              <h2 id="submitted-oo-heading" class="text-lg font-bold text-slate-900">Submitted content</h2>
+              <p class="mt-0.5 text-sm text-slate-500">
+                Read-only copy of fields from <span class="font-mono text-xs">add-oo-form</span> (names match POST
+                payload).
+              </p>
+            </div>
+            <div class="px-6 py-6 sm:px-8 sm:py-8">
+              <h3 class="text-[10px] font-bold uppercase tracking-[0.12em] text-orange-800/55">Operational objective</h3>
+              <dl class="mt-3 grid gap-3 sm:grid-cols-2">
+                <div class="rounded-xl border border-slate-100 bg-slate-50/60 p-4 sm:col-span-2">
+                  <dt class="text-[10px] font-bold uppercase tracking-wide text-slate-500">regulatoryEntity</dt>
+                  <dd class="mt-1 text-sm text-slate-900">Ministry of Higher Education</dd>
+                </div>
+                <div class="rounded-xl border border-slate-100 bg-slate-50/60 p-4 sm:col-span-2">
+                  <dt class="text-[10px] font-bold uppercase tracking-wide text-slate-500">objective</dt>
+                  <dd class="mt-1 text-sm font-medium text-slate-900">Improve research output visibility</dd>
+                </div>
+                <div class="rounded-xl border border-slate-100 bg-slate-50/60 p-4 sm:col-span-2">
+                  <dt class="text-[10px] font-bold uppercase tracking-wide text-slate-500">objectiveExecutionIndicator</dt>
+                  <dd class="mt-1 text-sm leading-relaxed text-slate-900">
+                    Number of peer-reviewed publications per FTE faculty reported in the national research index.
+                  </dd>
+                </div>
+                <div class="rounded-xl border border-slate-100 bg-slate-50/60 p-4 sm:col-span-2">
+                  <dt class="text-[10px] font-bold uppercase tracking-wide text-slate-500">executionIndicatorDescription</dt>
+                  <dd class="mt-1 text-sm leading-relaxed text-slate-900">
+                    Counts Scopus-indexed articles and book chapters attributed to university affiliation; excludes
+                    conference abstracts.
+                  </dd>
+                </div>
+                <div class="rounded-xl border border-slate-100 bg-slate-50/60 p-4 sm:col-span-2">
+                  <dt class="text-[10px] font-bold uppercase tracking-wide text-slate-500">indicatorOwnerWithinEntity</dt>
+                  <dd class="mt-1 text-sm text-slate-900">Director, Research &amp; Graduate Studies</dd>
+                </div>
+                <div class="rounded-xl border border-orange-100 bg-orange-50/50 p-4 sm:col-span-2 sm:max-w-md">
+                  <dt class="text-[10px] font-bold uppercase tracking-wide text-slate-500">targetValue</dt>
+                  <dd class="mt-1 text-sm font-semibold text-slate-900">1.4 publications / FTE by 2026</dd>
+                </div>
+              </dl>
+
+              <h3 class="mt-8 text-[10px] font-bold uppercase tracking-[0.12em] text-orange-800/55">Achievement rate (by year)</h3>
+              <dl class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div class="rounded-xl border border-slate-100 bg-white p-4 ring-1 ring-slate-100">
+                  <dt class="text-[11px] font-bold uppercase text-slate-500">achievement_2023</dt>
+                  <dd class="mt-1 text-sm font-bold text-slate-900">1.05</dd>
+                </div>
+                <div class="rounded-xl border border-slate-100 bg-white p-4 ring-1 ring-slate-100">
+                  <dt class="text-[11px] font-bold uppercase text-slate-500">achievement_2024</dt>
+                  <dd class="mt-1 text-sm font-bold text-slate-900">1.12</dd>
+                </div>
+                <div class="rounded-xl border border-slate-100 bg-white p-4 ring-1 ring-slate-100">
+                  <dt class="text-[11px] font-bold uppercase text-slate-500">achievement_2025</dt>
+                  <dd class="mt-1 text-sm font-bold text-slate-900">—</dd>
+                </div>
+                <div class="rounded-xl border border-slate-100 bg-white p-4 ring-1 ring-slate-100">
+                  <dt class="text-[11px] font-bold uppercase text-slate-500">achievement_2026</dt>
+                  <dd class="mt-1 text-sm font-bold text-slate-900">—</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section
+            id="auditor-requested-edits-section"
+            class="hidden overflow-hidden rounded-3xl border border-amber-200 bg-white shadow-lift ring-1 ring-amber-100/70"
+            aria-labelledby="requested-edits-oo-heading"
+          >
+            <div class="border-b border-amber-100 bg-gradient-to-r from-amber-50/90 via-white to-orange-50/20 px-6 py-5 sm:px-8">
+              <h2 id="requested-edits-oo-heading" class="text-lg font-bold text-slate-900">Requested edits</h2>
+              <p class="mt-0.5 text-sm text-slate-600">
+                Read-only summary of field-level and general feedback already sent to the submitter. After they resubmit,
+                open the item from the queue when status is <span class="font-medium text-slate-800">Edited</span> to
+                continue review.
+              </p>
+            </div>
+            <div class="space-y-5 px-6 py-6 sm:px-8 sm:py-8">
+              <p class="text-xs text-slate-500">
+                Logged <span class="font-medium text-slate-700">10 Mar 2026 · 11:05</span> · Decision:
+                <span class="font-medium text-slate-800">Request changes</span>
+              </p>
+              <div
+                class="rounded-2xl border-2 border-slate-200 bg-white p-5 shadow-sm ring-1 ring-slate-100 sm:p-6"
+              >
+                <p class="text-[9px] font-bold uppercase tracking-wide text-slate-500">Field</p>
+                <p class="mt-1 font-mono text-sm font-semibold text-slate-800">targetValue</p>
+                <p class="mt-4 text-[9px] font-bold uppercase tracking-wide text-slate-500">Requested change</p>
+                <p class="mt-1 text-sm leading-relaxed text-slate-700">
+                  Express the target as a <span class="font-medium text-slate-900">numeric uptime percentage</span> with
+                  the measurement window (e.g. calendar month), not only narrative text.
+                </p>
+              </div>
+              <div
+                class="rounded-2xl border-2 border-slate-200 bg-white p-5 shadow-sm ring-1 ring-slate-100 sm:p-6"
+              >
+                <p class="text-[9px] font-bold uppercase tracking-wide text-slate-500">Field</p>
+                <p class="mt-1 font-mono text-sm font-semibold text-slate-800">executionIndicatorDescription</p>
+                <p class="mt-4 text-[9px] font-bold uppercase tracking-wide text-slate-500">Requested change</p>
+                <p class="mt-1 text-sm leading-relaxed text-slate-700">
+                  Clarify whether planned maintenance windows are <span class="font-medium text-slate-900">in or out</span>
+                  of the uptime calculation and cite the monitoring tool.
+                </p>
+              </div>
+              <div class="rounded-xl border border-amber-200/80 bg-amber-50/40 px-4 py-3 ring-1 ring-amber-100/60">
+                <p class="text-[9px] font-bold uppercase tracking-wide text-amber-900/80">General notes (sent with request)</p>
+                <p class="mt-1 text-sm leading-relaxed text-slate-700">
+                  Align wording with the IT service catalogue entry for “Digital core services” so the objective can be
+                  traced to a single service line.
+                </p>
+              </div>
+            </div>
+            <div class="border-t border-slate-100 bg-slate-50/50 px-6 py-5 sm:px-8">
+              <a
+                href="auditor-queue-objectives.html"
+                class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-gray-50"
+              >
+                Back to objective queue
+              </a>
+            </div>
+          </section>
+
+          <section
+            id="auditor-notes-section"
+            class="overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-lift ring-1 ring-orange-100/60"
+            aria-labelledby="auditor-notes-oo-heading"
+          >
+            <div class="border-b border-orange-100 bg-gradient-to-r from-orange-50/80 via-white to-white px-6 py-5 sm:px-8">
+              <h2 id="auditor-notes-oo-heading" class="text-lg font-bold text-slate-900">Your notes</h2>
+              <p id="decision-help-text" class="mt-0.5 text-sm text-slate-600">
+                Each field gets its own card with a dropdown and note. Use the
+                <span class="font-medium text-slate-800">+</span> in the card header for another block. General notes are
+                below, separate from these cards.
+              </p>
+            </div>
+            <form class="space-y-6 px-6 py-6 sm:px-8 sm:py-8" action="#" method="post">
+              <input type="hidden" name="submissionId" value="REQ-2026-0141" id="submission-id-field" />
+              <input type="hidden" name="submissionType" value="operational_objective" />
+              <input type="hidden" name="auditorReviewStatus" value="pending" id="auditor-review-status-field" />
+              <div>
+                <p class="mb-3 text-xs font-bold uppercase tracking-wide text-slate-500">Field-level modifications</p>
+                <p class="mb-4 text-xs text-slate-500">
+                  Blocks are isolated—field choice and modification text in one card do not mix with another card.
+                </p>
+                <div id="objective-field-modifications-list" class="flex flex-col gap-6">
+                  <div
+                    class="auditor-field-mod-row rounded-2xl border-2 border-slate-200 bg-white p-5 shadow-sm ring-1 ring-slate-100 sm:p-6"
+                  >
+                    <div class="mb-4 flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                      <span class="mod-slot-label text-xs font-bold uppercase tracking-wide text-slate-600"
+                        >Field modification 1</span
+                      >
+                      <div class="flex shrink-0 items-center gap-0.5">
+                        <button
+                          type="button"
+                          class="auditor-remove-mod hidden rounded-full p-1.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+                          aria-label="Remove this field modification"
+                        >
+                          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                          </svg>
+                        </button>
+                        <button
+                          type="button"
+                          class="auditor-add-field-mod rounded-full p-1.5 text-orange-600 transition hover:bg-orange-50 hover:text-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+                          title="Add field modification"
+                          aria-label="Add another field modification"
+                        >
+                          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="space-y-4">
+                      <div>
+                        <label class="mb-1.5 block text-[9px] font-bold uppercase tracking-wide text-slate-500">Field</label>
+                        <div class="rounded-lg border border-slate-200 bg-white p-0.5 shadow-sm ring-1 ring-slate-100/80">
+                          <select
+                            name="auditorModificationField[]"
+                            class="w-full cursor-pointer rounded-md border-0 bg-transparent py-2.5 pl-3 pr-8 text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-inset focus:ring-orange-400/30"
+                          >
+                            <option value="">Select field…</option>
+                            <option value="regulatoryEntity">regulatoryEntity</option>
+                            <option value="objective">objective</option>
+                            <option value="objectiveExecutionIndicator">objectiveExecutionIndicator</option>
+                            <option value="executionIndicatorDescription">executionIndicatorDescription</option>
+                            <option value="indicatorOwnerWithinEntity">indicatorOwnerWithinEntity</option>
+                            <option value="targetValue">targetValue</option>
+                            <option value="achievement_2023">achievement_2023</option>
+                            <option value="achievement_2024">achievement_2024</option>
+                            <option value="achievement_2025">achievement_2025</option>
+                            <option value="achievement_2026">achievement_2026</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div>
+                        <label
+                          class="auditor-mod-note-label mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500"
+                          for="objective-mod-note-0"
+                          >Requested change</label
+                        >
+                        <textarea
+                          id="objective-mod-note-0"
+                          name="auditorModificationNote[]"
+                          rows="3"
+                          placeholder="Describe the modification for this field only."
+                          class="w-full resize-y rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm leading-relaxed text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-400/20"
+                        ></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label
+                  for="auditor-general-note-objective"
+                  class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500"
+                  >General notes</label
+                >
+                <textarea
+                  id="auditor-general-note-objective"
+                  name="auditorGeneralNote"
+                  rows="4"
+                  placeholder="Cross-cutting feedback, alignment with policy, or notes not tied to a single field."
+                  class="w-full resize-y rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm leading-relaxed text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
+                ></textarea>
+              </div>
+              <div class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:justify-between">
+                <a
+                  href="auditor-queue-objectives.html"
+                  class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-gray-50"
+                >
+                  Back to objective queue
+                </a>
+                <div class="flex flex-col gap-3 sm:flex-row sm:gap-3">
+                  <button
+                    type="submit"
+                    name="decision"
+                    value="request_changes"
+                    class="inline-flex items-center justify-center rounded-full border-2 border-amber-400 bg-amber-50 px-5 py-2.5 text-sm font-semibold text-amber-950 transition hover:bg-amber-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
+                  >
+                    Request changes
+                  </button>
+                  <button
+                    type="submit"
+                    name="decision"
+                    value="accept"
+                    class="inline-flex items-center justify-center rounded-full bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 transition hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2"
+                  >
+                    Accept submission
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var q = new URLSearchParams(window.location.search);
+        var status = q.get("status");
+        var notesSec = document.getElementById("auditor-notes-section");
+        var reqEditsSec = document.getElementById("auditor-requested-edits-section");
+        if (status === "accepted") {
+          if (notesSec) notesSec.classList.add("hidden");
+          return;
+        }
+        if (status === "changes_requested") {
+          if (notesSec) notesSec.classList.add("hidden");
+          if (reqEditsSec) reqEditsSec.classList.remove("hidden");
+          var idEl = document.getElementById("review-request-id");
+          var titleEl = document.getElementById("review-page-title");
+          var metaEl = document.getElementById("review-meta-line");
+          var badge = document.getElementById("auditor-status-badge");
+          if (idEl) idEl.textContent = "REQ-2026-0135";
+          if (titleEl) titleEl.textContent = "Review requested edits";
+          if (metaEl)
+            metaEl.innerHTML =
+              'Original submission · <span class="font-medium text-slate-800">Finance unit</span> · Source: <a href="../add-operational-objectives.html" class="font-medium text-orange-600 hover:text-orange-700">Add operational objectives</a> · Digital services uptime objective';
+          if (badge) {
+            badge.textContent = "Changes requested";
+            badge.className =
+              "inline-flex w-fit items-center rounded-full bg-slate-200 px-3 py-1 text-xs font-semibold text-slate-800";
+          }
+          return;
+        }
+        var container = document.getElementById("objective-field-modifications-list");
+        if (!container) return;
+        var noteIdSeq = 0;
+        function renumberLabels() {
+          var rows = container.querySelectorAll(".auditor-field-mod-row");
+          rows.forEach(function (row, i) {
+            var lab = row.querySelector(".mod-slot-label");
+            if (lab) lab.textContent = "Field modification " + (i + 1);
+          });
+        }
+        function updateRemoveButtons() {
+          var rows = container.querySelectorAll(".auditor-field-mod-row");
+          rows.forEach(function (row) {
+            var btn = row.querySelector(".auditor-remove-mod");
+            if (btn) btn.classList.toggle("hidden", rows.length <= 1);
+          });
+        }
+        function addRow() {
+          var first = container.querySelector(".auditor-field-mod-row");
+          if (!first) return;
+          var clone = first.cloneNode(true);
+          clone.querySelectorAll("select").forEach(function (s) {
+            s.selectedIndex = 0;
+          });
+          var ta = clone.querySelector('textarea[name="auditorModificationNote[]"]');
+          if (ta) {
+            ta.value = "";
+            noteIdSeq += 1;
+            var nid = "objective-mod-note-" + noteIdSeq;
+            ta.id = nid;
+            var tl = clone.querySelector(".auditor-mod-note-label");
+            if (tl) tl.setAttribute("for", nid);
+          }
+          container.appendChild(clone);
+          renumberLabels();
+          updateRemoveButtons();
+        }
+        function removeRow(row) {
+          if (container.querySelectorAll(".auditor-field-mod-row").length <= 1) return;
+          row.remove();
+          renumberLabels();
+          updateRemoveButtons();
+        }
+        container.addEventListener("click", function (e) {
+          var addBtn = e.target.closest(".auditor-add-field-mod");
+          if (addBtn) {
+            e.preventDefault();
+            addRow();
+            return;
+          }
+          var remBtn = e.target.closest(".auditor-remove-mod");
+          if (remBtn) {
+            e.preventDefault();
+            removeRow(remBtn.closest(".auditor-field-mod-row"));
+          }
+        });
+        updateRemoveButtons();
+      })();
+    </script>
+    <script>
+      (function () {
+        if (new URLSearchParams(window.location.search).get("edited") !== "1") return;
+        var badge = document.getElementById("auditor-status-badge");
+        var callout = document.getElementById("edited-resubmit-callout");
+        var idEl = document.getElementById("review-request-id");
+        var titleEl = document.getElementById("review-page-title");
+        var metaEl = document.getElementById("review-meta-line");
+        var helpEl = document.getElementById("decision-help-text");
+        var sid = document.getElementById("submission-id-field");
+        var st = document.getElementById("auditor-review-status-field");
+        if (badge) {
+          badge.textContent = "Edited — awaiting re-review";
+          badge.className =
+            "inline-flex w-fit items-center rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-950";
+        }
+        if (callout) callout.classList.remove("hidden");
+        if (idEl) idEl.textContent = "REQ-2026-0130";
+        if (titleEl) titleEl.textContent = "Review edited operational objective";
+        if (metaEl)
+          metaEl.innerHTML =
+            'Submitted by <span class="font-medium text-slate-800">Facilities planning</span> · Source: <a href="../add-operational-objectives.html" class="font-medium text-orange-600 hover:text-orange-700">Add operational objectives</a> · Resubmitted yesterday after changes requested';
+        if (helpEl)
+          helpEl.textContent =
+            "This is a revised version. Accept if it resolves your prior comments; otherwise use one card per field that still needs work (+ to add more), then add general notes if needed.";
+        if (sid) sid.value = "REQ-2026-0130";
+        if (st) st.value = "edited";
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Add operational objectives — Operational Plan" />
+    <title>Add operational objectives — Operational Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { sidebar: "#1a1f36" },
+            fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"] },
+            boxShadow: {
+              soft: "0 8px 30px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.03)",
+              lift: "0 12px 40px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-full bg-slate-100 font-sans text-slate-900 antialiased">
+    <div class="flex min-h-screen">
+      <aside class="flex w-[72px] shrink-0 flex-col items-center bg-sidebar py-6 sm:w-20" aria-label="Main navigation">
+        <nav class="flex flex-1 flex-col items-center gap-3">
+          <a
+            href="dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Home"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+              />
+            </svg>
+          </a>
+          <a
+            href="notifications.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Notifications"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"
+              />
+            </svg>
+          </a>
+          <a
+            href="calender.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Calendar"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5a2.25 2.25 0 002.25-2.25m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5a2.25 2.25 0 012.25 2.25v7.5"
+              />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Projects"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2l2.8 2.8M5.6 18.4l2.8-2.8m7.2-7.2l2.8-2.8"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Analytics"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"
+              />
+            </svg>
+          </button>
+          <a
+            href="auditor/auditor-dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Auditor workspace"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664v.75h-4.5M4.5 15.75v-2.25m0 0h15m-15 0H3m9.75 0H9m9.75 0H15"
+              />
+            </svg>
+          </a>
+          <a
+            href="submission-status.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="My submissions"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12h3.75M9 15h3.75M9 18.75h3.75m4.5-13.5V9M15 9v.75M15 12.75h3.75M15 15h3.75M15 17.25H9M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"
+              />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="mt-1 flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-white"
+            title="Add"
+            aria-current="page"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </button>
+        </nav>
+        <div class="mt-auto flex flex-col items-center gap-3 border-t border-white/10 pt-6">
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Settings"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.37.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"
+              />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Log out"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"
+              />
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <div
+        class="min-w-0 flex-1 overflow-x-hidden bg-gradient-to-b from-slate-100 via-gray-50 to-orange-50/25 p-4 sm:p-6 lg:p-8"
+      >
+        <header class="mb-8 w-full min-w-0">
+          <nav
+            aria-label="Breadcrumb"
+            class="inline-flex flex-wrap items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur-sm sm:text-sm"
+          >
+            <a href="dashboard.html" class="text-orange-600 transition hover:text-orange-700">Dashboard</a>
+            <span class="text-slate-300" aria-hidden="true">/</span>
+            <a href="catalysts.html" class="text-orange-600 transition hover:text-orange-700">Catalysts</a>
+            <span class="text-slate-300" aria-hidden="true">/</span>
+            <span class="text-slate-800">Add operational objectives</span>
+          </nav>
+          <p class="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Planning</p>
+          <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Add operational objectives</h1>
+          <p class="mt-2 max-w-2xl text-sm text-slate-600">
+            Capture one operational objective using the same properties shown on objective cards in
+            <span class="font-medium text-slate-800">catalysts.html</span> (regulatory entity, operational objective,
+            objective execution Indicator, execution Indicator description, indicator owner, target value, and yearly
+            achievement).
+          </p>
+        </header>
+
+        <div
+          class="mb-8 rounded-2xl border border-amber-200/80 bg-amber-50/60 p-4 shadow-sm ring-1 ring-amber-100 sm:p-5"
+          role="note"
+        >
+          <p class="text-xs font-bold uppercase tracking-wide text-amber-900/70">After you submit</p>
+          <p class="mt-1 text-sm text-slate-700">
+            This objective enters the auditor queue for inspection. The auditor may
+            <span class="font-medium text-slate-800">Accept submission</span> or
+            <span class="font-medium text-slate-800">Request changes</span> with notes on specific fields. Monitor status on
+            <a href="submission-status.html" class="font-semibold text-orange-600 hover:text-orange-700">My submissions</a>.
+          </p>
+        </div>
+
+        <div class="w-full min-w-0">
+          <form
+            id="add-oo-form"
+            class="relative overflow-hidden rounded-3xl bg-white shadow-lift ring-1 ring-slate-200/60"
+            action="#"
+            method="post"
+          >
+            <div
+              class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-orange-300/15 blur-3xl"
+              aria-hidden="true"
+            ></div>
+            <div
+              class="pointer-events-none absolute -bottom-32 -left-20 h-56 w-56 rounded-full bg-amber-200/20 blur-3xl"
+              aria-hidden="true"
+            ></div>
+
+            <div class="relative border-b border-slate-100 bg-gradient-to-r from-slate-50/95 via-white to-orange-50/30 px-6 py-6 sm:px-10 sm:py-8">
+              <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
+                <div
+                  class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-white shadow-lg shadow-slate-900/20 sm:h-14 sm:w-14"
+                  aria-hidden="true"
+                >
+                  <svg class="h-6 w-6 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664v.75h-4.5M4.5 15.75v-2.25m0 0h15m-15 0H3m9.75 0H9m9.75 0H15"
+                    />
+                  </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-orange-800/60">
+                    New operational objective
+                  </p>
+                  <p class="mt-1 text-sm text-slate-600">
+                    Matches the <span class="font-medium text-slate-800">operationalObjectives</span> item shape in
+                    catalysts data (one card per save).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="relative mx-6 mb-2 mt-4 rounded-2xl border border-violet-200/60 bg-gradient-to-r from-violet-50/80 to-white px-4 py-3.5 shadow-sm ring-1 ring-violet-100/50 sm:mx-10"
+              role="note"
+            >
+              <div class="flex gap-3">
+                <span
+                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-semibold text-violet-950">Assistant-ready fields</p>
+                  <p class="mt-0.5 text-xs leading-relaxed text-slate-600">
+                    <span class="font-medium text-slate-700">Operational objective</span>,
+                    <span class="font-medium text-slate-700">objective execution Indicator</span>, and
+                    <span class="font-medium text-slate-700">execution Indicator description</span> include suggestion
+                    panels. Regulatory entity, indicator owner, target value, and yearly achievement are manual entry.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative space-y-10 px-6 py-8 sm:px-10 sm:py-10">
+              <fieldset class="min-w-0 space-y-4 border-0 p-0">
+                <legend class="mb-1 text-[10px] font-bold uppercase tracking-[0.12em] text-orange-800/55">
+                  Operational objective
+                </legend>
+                <p class="text-xs text-slate-500">
+                  Field labels match the objective card on the Catalysts page (<span class="font-medium">renderSingleObjectiveCard</span>).
+                </p>
+
+                <div class="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-5">
+                  <div class="min-w-0 sm:col-span-2">
+                    <label
+                      for="oo-regulatory-entity"
+                      class="mb-1.5 block text-[9px] font-bold uppercase tracking-wide text-slate-500"
+                      >Regulatory entity</label
+                    >
+                    <input
+                      id="oo-regulatory-entity"
+                      name="regulatoryEntity"
+                      type="text"
+                      autocomplete="organization"
+                      placeholder="e.g. Ministry of Higher Education"
+                      class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
+                    />
+                  </div>
+
+                  <div class="min-w-0 sm:col-span-2">
+                    <label
+                      for="oo-objective"
+                      class="mb-1.5 flex flex-wrap items-center gap-x-2 text-[9px] font-bold uppercase tracking-wide text-slate-500"
+                    >
+                      <span>Operational objective</span>
+                      <span class="rounded bg-violet-100 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-violet-800">AI</span>
+                    </label>
+                    <input
+                      id="oo-objective"
+                      name="objective"
+                      type="text"
+                      autocomplete="off"
+                      placeholder="Short title shown on the objective card"
+                      aria-describedby="ai-desc-oo-objective"
+                      class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
+                    />
+                    <div id="ai-desc-oo-objective" class="mt-2 rounded-xl border border-violet-200/60 bg-gradient-to-br from-violet-50/90 to-white p-3 ring-1 ring-violet-100/50">
+                      <div class="flex items-start gap-2.5">
+                        <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-600" aria-hidden="true">
+                          <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" /></svg>
+                        </span>
+                        <div class="min-w-0 flex-1">
+                          <p class="text-[10px] font-bold uppercase tracking-wide text-violet-800/75">Suggested text</p>
+                          <p class="ai-suggestion-body mt-1 min-h-[2.75rem] text-xs leading-relaxed text-slate-500 italic" data-ai-for="oo-objective">Connect an assistant to show suggestions here.</p>
+                        </div>
+                      </div>
+                      <div class="mt-2 flex justify-end border-t border-violet-100/90 pt-2">
+                        <button type="button" class="rounded-lg border border-violet-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-violet-900 shadow-sm transition hover:bg-violet-50 disabled:cursor-not-allowed disabled:opacity-40" data-ai-apply="oo-objective" disabled>Apply to field</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="min-w-0 sm:col-span-2">
+                    <label
+                      for="oo-objective-execution-indicator"
+                      class="mb-1.5 flex flex-wrap items-center gap-x-2 text-[9px] font-bold uppercase tracking-wide text-slate-500"
+                    >
+                      <span>objective execution Indicator</span>
+                      <span class="rounded bg-violet-100 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-violet-800">AI</span>
+                    </label>
+                    <textarea
+                      id="oo-objective-execution-indicator"
+                      name="objectiveExecutionIndicator"
+                      rows="4"
+                      autocomplete="off"
+                      placeholder="Indicator wording (objectiveExecutionIndicator in data)"
+                      aria-describedby="ai-desc-oo-objective-execution-indicator"
+                      class="min-h-[5rem] w-full resize-y rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm leading-relaxed text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
+                    ></textarea>
+                    <div id="ai-desc-oo-objective-execution-indicator" class="mt-2 rounded-xl border border-violet-200/60 bg-gradient-to-br from-violet-50/90 to-white p-3 ring-1 ring-violet-100/50">
+                      <div class="flex items-start gap-2.5">
+                        <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-600" aria-hidden="true">
+                          <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" /></svg>
+                        </span>
+                        <div class="min-w-0 flex-1">
+                          <p class="text-[10px] font-bold uppercase tracking-wide text-violet-800/75">Suggested text</p>
+                          <p class="ai-suggestion-body mt-1 min-h-[5rem] text-xs leading-relaxed text-slate-500 italic" data-ai-for="oo-objective-execution-indicator">Connect an assistant to show suggestions here.</p>
+                        </div>
+                      </div>
+                      <div class="mt-2 flex justify-end border-t border-violet-100/90 pt-2">
+                        <button type="button" class="rounded-lg border border-violet-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-violet-900 shadow-sm transition hover:bg-violet-50 disabled:cursor-not-allowed disabled:opacity-40" data-ai-apply="oo-objective-execution-indicator" disabled>Apply to field</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="min-w-0 sm:col-span-2">
+                    <label
+                      for="oo-execution-indicator-description"
+                      class="mb-1.5 flex flex-wrap items-center gap-x-2 text-[9px] font-bold uppercase tracking-wide text-slate-500"
+                    >
+                      <span>execution Indicator description</span>
+                      <span class="rounded bg-violet-100 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-violet-800">AI</span>
+                    </label>
+                    <textarea
+                      id="oo-execution-indicator-description"
+                      name="executionIndicatorDescription"
+                      rows="5"
+                      aria-describedby="ai-desc-oo-execution-indicator-description"
+                      class="min-h-[7rem] w-full resize-y rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm leading-relaxed text-slate-800 shadow-sm outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
+                      placeholder="Longer narrative (executionIndicatorDescription in data)"
+                    ></textarea>
+                    <div id="ai-desc-oo-execution-indicator-description" class="mt-2 rounded-xl border border-violet-200/60 bg-gradient-to-br from-violet-50/90 to-white p-3 ring-1 ring-violet-100/50">
+                      <div class="flex items-start gap-2.5">
+                        <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-600" aria-hidden="true">
+                          <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" /></svg>
+                        </span>
+                        <div class="min-w-0 flex-1">
+                          <p class="text-[10px] font-bold uppercase tracking-wide text-violet-800/75">Suggested text</p>
+                          <p class="ai-suggestion-body mt-1 min-h-[5rem] text-xs leading-relaxed text-slate-500 italic" data-ai-for="oo-execution-indicator-description">Connect an assistant to show suggestions here.</p>
+                        </div>
+                      </div>
+                      <div class="mt-2 flex justify-end border-t border-violet-100/90 pt-2">
+                        <button type="button" class="rounded-lg border border-violet-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-violet-900 shadow-sm transition hover:bg-violet-50 disabled:cursor-not-allowed disabled:opacity-40" data-ai-apply="oo-execution-indicator-description" disabled>Apply to field</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="min-w-0 sm:col-span-2">
+                    <label
+                      for="oo-indicator-owner"
+                      class="mb-1.5 block text-[9px] font-bold uppercase tracking-wide text-slate-500"
+                      >Indicator owner within the entity</label
+                    >
+                    <input
+                      id="oo-indicator-owner"
+                      name="indicatorOwnerWithinEntity"
+                      type="text"
+                      autocomplete="off"
+                      placeholder="e.g. Director, Strategy &amp; Planning"
+                      class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
+                    />
+                  </div>
+
+                  <div
+                    class="min-w-0 rounded-lg border border-orange-100/90 bg-gradient-to-br from-orange-50/80 to-amber-50/50 p-3 ring-1 ring-orange-100/60 sm:col-span-2 sm:max-w-md"
+                  >
+                    <label
+                      for="oo-target-value"
+                      class="mb-1.5 block text-[9px] font-bold uppercase tracking-wide text-slate-500"
+                      >Target value</label
+                    >
+                    <input
+                      id="oo-target-value"
+                      name="targetValue"
+                      type="text"
+                      autocomplete="off"
+                      placeholder="e.g. 88% or 100% on-time"
+                      class="w-full rounded-md border border-orange-200/80 bg-white/90 px-3 py-2 text-sm font-semibold text-slate-800 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
+                    />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="min-w-0 space-y-4 border-0 border-t border-slate-100 pt-10 p-0">
+                <legend class="mb-1 text-[10px] font-bold uppercase tracking-[0.12em] text-orange-800/55">
+                  Achievement rate
+                </legend>
+                <p class="text-xs text-slate-500">
+                  Maps to <span class="font-medium text-slate-700">achievement</span> on the objective (<span class="font-mono text-[11px]">2023</span>–<span class="font-mono text-[11px]">2026</span>), same grid as on Catalysts cards.
+                </p>
+
+                <div
+                  class="rounded-xl border border-slate-200/50 bg-gradient-to-b from-slate-50 to-white p-4 ring-1 ring-slate-100 sm:p-5"
+                >
+                  <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">By year</p>
+                  <div class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+                    <div class="rounded-xl bg-white px-2.5 py-2.5 ring-1 ring-slate-200/50 sm:px-3">
+                      <label for="oo-ach-2023" class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">2023</label>
+                      <input
+                        id="oo-ach-2023"
+                        name="achievement_2023"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="—"
+                        class="mt-1 w-full border-0 bg-transparent p-0 text-sm font-bold text-slate-900 outline-none placeholder:text-slate-400 sm:text-base"
+                      />
+                    </div>
+                    <div class="rounded-xl bg-white px-2.5 py-2.5 ring-1 ring-slate-200/50 sm:px-3">
+                      <label for="oo-ach-2024" class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">2024</label>
+                      <input
+                        id="oo-ach-2024"
+                        name="achievement_2024"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="—"
+                        class="mt-1 w-full border-0 bg-transparent p-0 text-sm font-bold text-slate-900 outline-none placeholder:text-slate-400 sm:text-base"
+                      />
+                    </div>
+                    <div class="rounded-xl bg-white px-2.5 py-2.5 ring-1 ring-slate-200/50 sm:px-3">
+                      <label for="oo-ach-2025" class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">2025</label>
+                      <input
+                        id="oo-ach-2025"
+                        name="achievement_2025"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="—"
+                        class="mt-1 w-full border-0 bg-transparent p-0 text-sm font-bold text-slate-900 outline-none placeholder:text-slate-400 sm:text-base"
+                      />
+                    </div>
+                    <div class="rounded-xl bg-white px-2.5 py-2.5 ring-1 ring-slate-200/50 sm:px-3">
+                      <label for="oo-ach-2026" class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">2026</label>
+                      <input
+                        id="oo-ach-2026"
+                        name="achievement_2026"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="—"
+                        class="mt-1 w-full border-0 bg-transparent p-0 text-sm font-bold text-slate-900 outline-none placeholder:text-slate-400 sm:text-base"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div
+                class="rounded-2xl border border-orange-100 bg-orange-50/60 px-4 py-3.5 ring-1 ring-orange-100/70 sm:px-5"
+                role="status"
+              >
+                <div class="flex gap-3">
+                  <span
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-700"
+                    aria-hidden="true"
+                  >
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                  </span>
+                  <div class="min-w-0 text-sm leading-relaxed text-orange-950/90">
+                    <p class="font-semibold text-orange-950">Auditor review</p>
+                    <p class="mt-0.5 text-xs text-orange-900/80">
+                      When you save, a request is sent to an auditor. They inspect this objective and either accept it or
+                      return it with notes for edits.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-8 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
+                <a
+                  href="catalysts.html"
+                  class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200/60 transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2"
+                >
+                  Cancel
+                </a>
+                <button
+                  type="submit"
+                  class="inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-orange-500/25 transition hover:from-orange-600 hover:to-orange-700 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 sm:w-auto"
+                >
+                  Save objective
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var form = document.getElementById("add-oo-form");
+        if (!form) return;
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+        });
+
+        form.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-ai-apply]");
+          if (!btn || !form.contains(btn)) return;
+          var id = btn.getAttribute("data-ai-apply");
+          if (!id) return;
+          var body = form.querySelector('.ai-suggestion-body[data-ai-for="' + id + '"]');
+          var field = document.getElementById(id);
+          if (!body || !field) return;
+          var text = (body.textContent || "").trim();
+          if (!text || text.indexOf("Connect an assistant") === 0) return;
+          field.value = text;
+          field.focus();
+        });
+
+        window.setAiSuggestionForOperationalObjective = function (fieldId, text) {
+          var body = form.querySelector('.ai-suggestion-body[data-ai-for="' + fieldId + '"]');
+          var btn = form.querySelector('[data-ai-apply="' + fieldId + '"]');
+          if (!body) return;
+          var s = text != null ? String(text).trim() : "";
+          body.textContent = s || "Connect an assistant to show suggestions here.";
+          body.classList.toggle("italic", !s);
+          body.classList.toggle("text-slate-500", !s);
+          body.classList.toggle("text-slate-800", !!s);
+          if (btn) btn.disabled = !s;
+        };
+      })();
+    </script>
+  </body>
+</html>

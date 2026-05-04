@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Administration overview — Operational Plan" />
+    <title>Administration — Operational Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { sidebar: "#1a1f36" },
+            fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"] },
+            boxShadow: {
+              soft: "0 8px 30px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.03)",
+              lift: "0 12px 40px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-full bg-slate-100 font-sans text-slate-900 antialiased">
+    <div class="flex min-h-screen">
+      <aside class="flex w-[72px] shrink-0 flex-col items-center bg-sidebar py-6 sm:w-20" aria-label="Administration navigation">
+        <nav class="flex flex-1 flex-col items-center gap-3">
+          <a
+            href="admin-dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500 text-white shadow-lg shadow-orange-500/30"
+            title="Admin overview"
+            aria-current="page"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"
+              />
+            </svg>
+          </a>
+          <a
+            href="admin-users.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Users"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"
+              />
+            </svg>
+          </a>
+          <a
+            href="admin-add-user.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Add user"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4.5 19.125v-1.815a4.125 4.125 0 014.125-4.125h4.125a4.125 4.125 0 014.125 4.125v1.815"
+              />
+            </svg>
+          </a>
+        </nav>
+        <div class="mt-auto flex flex-col items-center gap-3 border-t border-white/10 pt-6">
+          <a
+            href="../dashboard.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Operational plan workspace"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+              />
+            </svg>
+          </a>
+          <a
+            href="../login.html"
+            class="flex h-11 w-11 items-center justify-center rounded-2xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+            title="Log out"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"
+              />
+            </svg>
+          </a>
+        </div>
+      </aside>
+
+      <div
+        class="min-w-0 flex-1 overflow-x-hidden bg-gradient-to-b from-slate-100 via-gray-50 to-orange-50/25 p-4 sm:p-6 lg:p-8"
+      >
+        <header class="mb-6 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <nav
+              aria-label="Breadcrumb"
+              class="inline-flex flex-wrap items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur-sm sm:text-sm"
+            >
+              <span class="text-slate-800">Administration</span>
+            </nav>
+            <p class="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Overview</p>
+            <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Welcome, Juliana</h1>
+            <p class="mt-2 max-w-2xl text-sm text-slate-600">
+              You manage who can access the operational plan workspace, their roles, and invitation lifecycle.
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-wrap gap-3">
+            <a
+              href="admin-add-user.html"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 transition hover:bg-orange-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2"
+            >
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              Add user
+            </a>
+            <a
+              href="admin-users.html"
+              class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-gray-50"
+            >
+              View directory
+            </a>
+          </div>
+        </header>
+
+        <div class="grid gap-6 lg:grid-cols-4">
+          <section
+            class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200/60 sm:p-7"
+            aria-label="Total users"
+          >
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Total users</p>
+            <p class="mt-2 text-3xl font-bold tabular-nums text-slate-900">24</p>
+            <p class="mt-1 text-xs text-slate-500">Accounts in this application</p>
+          </section>
+          <section
+            class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200/60 sm:p-7"
+            aria-label="Active users"
+          >
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Active</p>
+            <p class="mt-2 text-3xl font-bold tabular-nums text-emerald-700">21</p>
+            <p class="mt-1 text-xs text-slate-500">Signed in at least once</p>
+          </section>
+          <section
+            class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200/60 sm:p-7"
+            aria-label="Pending invitations"
+          >
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Pending invites</p>
+            <p class="mt-2 text-3xl font-bold tabular-nums text-amber-700">3</p>
+            <p class="mt-1 text-xs text-slate-500">Awaiting email confirmation</p>
+          </section>
+          <section
+            class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200/60 sm:p-7"
+            aria-label="Auditors"
+          >
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Auditors</p>
+            <p class="mt-2 text-3xl font-bold tabular-nums text-indigo-800">5</p>
+            <p class="mt-1 text-xs text-slate-500">Inspection &amp; approval access</p>
+          </section>
+        </div>
+
+        <div class="mt-6 grid gap-6 lg:grid-cols-3 lg:items-start">
+          <section
+            class="lg:col-span-2 overflow-hidden rounded-3xl bg-white shadow-lift ring-1 ring-slate-200/60"
+            aria-labelledby="activity-heading"
+          >
+            <div class="border-b border-slate-100 bg-gradient-to-r from-slate-50/95 via-white to-orange-50/30 px-6 py-5 sm:px-8">
+              <h2 id="activity-heading" class="text-lg font-bold text-slate-900">Recent access activity</h2>
+              <p class="mt-0.5 text-sm text-slate-500">Invitations and role changes (demo data)</p>
+            </div>
+            <ul class="divide-y divide-slate-100">
+              <li class="flex gap-4 px-6 py-4 sm:px-8">
+                <span
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-sky-50 text-sky-600"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
+                    />
+                  </svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-semibold text-slate-900">Invitation sent</p>
+                  <p class="mt-0.5 text-sm text-slate-600">Sara Al-Najjar — Auditor, Finance</p>
+                  <p class="mt-1 text-xs font-medium text-slate-400">Today · 09:14</p>
+                </div>
+              </li>
+              <li class="flex gap-4 px-6 py-4 sm:px-8">
+                <span
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-orange-600"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"
+                    />
+                  </svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-semibold text-slate-900">Role updated</p>
+                  <p class="mt-0.5 text-sm text-slate-600">Ahmed Khalil promoted to Contributor</p>
+                  <p class="mt-1 text-xs font-medium text-slate-400">Yesterday</p>
+                </div>
+              </li>
+              <li class="flex gap-4 px-6 py-4 sm:px-8">
+                <span
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-semibold text-slate-900">Account activated</p>
+                  <p class="mt-0.5 text-sm text-slate-600">Omar Haddad completed sign-up</p>
+                  <p class="mt-1 text-xs font-medium text-slate-400">3 days ago</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section
+            class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200/60 sm:p-7"
+            aria-labelledby="roles-heading"
+          >
+            <h2 id="roles-heading" class="text-lg font-bold text-slate-900">Roles at a glance</h2>
+            <p class="mt-1 text-sm text-slate-500">What each access level can do in the workspace</p>
+            <ul class="mt-5 space-y-4 text-sm">
+              <li class="rounded-2xl border border-slate-100 bg-slate-50/80 p-4">
+                <p class="font-semibold text-slate-900">Administrator</p>
+                <p class="mt-1 text-xs leading-relaxed text-slate-600">Add users, assign roles, and manage access.</p>
+              </li>
+              <li class="rounded-2xl border border-slate-100 bg-slate-50/80 p-4">
+                <p class="font-semibold text-slate-900">Contributor</p>
+                <p class="mt-1 text-xs leading-relaxed text-slate-600">Edit operational plans they are assigned to.</p>
+              </li>
+              <li class="rounded-2xl border border-indigo-50 bg-indigo-50/60 p-4 ring-1 ring-indigo-100/80">
+                <p class="font-semibold text-indigo-950">Auditor</p>
+                <p class="mt-1 text-xs leading-relaxed text-indigo-900/80">
+                  Inspect actions and participate in approval workflows.
+                </p>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
